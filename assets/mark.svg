@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="FWUI mark: Fort Worth skyline under the 400-foot ceiling">
-<rect width="120" height="120" rx="26" fill="#0B1426"/>
-<line x1="16" y1="24" x2="104" y2="24" stroke="#8A97AD" stroke-width="1.6" stroke-dasharray="3 3"/>
-<path d="M14 52 Q 46 30 80 36" fill="none" stroke="#FF5B1F" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 5.5"/>
-<g stroke="#FF5B1F" stroke-width="2" fill="none" stroke-linecap="round"><line x1="85.4" y1="31.4" x2="94.6" y2="40.6"/><line x1="94.6" y1="31.4" x2="85.4" y2="40.6"/><circle cx="85.4" cy="31.4" r="4"/><circle cx="85.4" cy="40.6" r="4"/><circle cx="94.6" cy="31.4" r="4"/><circle cx="94.6" cy="40.6" r="4"/></g><rect x="87.8" y="33.8" width="4.4" height="4.4" rx="1.0" fill="#FF5B1F"/>
-<g transform="translate(17.8 98) scale(0.78)"><path d="M0.0 0V-22.0H7.0V0Z M7.8 0V-30.0H12.8V0Z M13.6 0V-42.0H15.4V-46.0H20.8V-42.0H22.6V0Z M23.4 0V-36.0H29.4V0Z M30.2 0V-54.0H31.7V-59.0H33.2V-64.0H37.2V-59.0H38.7V-54.0H40.2V0Z M41.0 0V-42.0H46.0V0Z M46.8 0V-50.0L54.8 -56.0V0Z M55.6 0V-66.0L58.6 -80.0L61.6 -66.0V0Z M62.4 0V-52.0H71.4V0Z M72.2 0V-38.0H77.2V0Z M78.0 0V-56.0H79.6V-60.0H84.4V-56.0H86.0V0Z M86.8 0V-30.0H92.8V0Z M93.6 0V-38.0L100.6 -44.0V0Z M101.4 0V-26.0H107.4V0Z" fill="#EDE6D8"/></g>
-<rect x="14" y="98" width="92" height="2.4" rx="1.2" fill="#EDE6D8"/>
-</svg>

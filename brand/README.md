@@ -1,0 +1,17 @@
+# FWUI Brand Folder (v3)
+
+| File | Use |
+|---|---|
+| `brand-guide.pdf` | 4-page guide covering the logo suite, colors, type, and usage rules |
+| `logos/svg/wordmark-primary.svg` | Main logo on white or light backgrounds |
+| `logos/svg/wordmark-reversed.svg` | Main logo on Midnight or dark photos |
+| `logos/svg/wordmark-black.svg` / `wordmark-white.svg` | One-color versions |
+| `logos/svg/badge-primary.svg` / `badge-light.svg` | Round badge: certificates, video bug, stickers, shirts |
+| `logos/svg/icon.svg` | Avatars, favicon, app icon |
+| `logos/png/` | Transparent PNGs of all of the above (wordmarks 2000 px wide, badges 1024 px, icon 512 px) |
+| `source/build_logos.py` | Regenerates all SVGs (needs Python + fonttools + Inter font) |
+
+All lettering is converted to outlines, so the files render the same everywhere without fonts installed.
+
+**Colors:** Midnight #0B1426 · Signal Orange #FF5B1F · Limestone #EDE6D8 · Steel #8A97AD
+**Type:** Inter Display Black (headlines/wordmark), Inter (text)
