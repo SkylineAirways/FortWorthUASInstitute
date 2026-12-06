@@ -3,3 +3,4 @@ brand/source/fonts/
 *.otf
 .jekyll-cache/
 _site/
+__pycache__/
