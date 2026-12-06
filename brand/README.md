@@ -1,10 +1,10 @@
-# FWUI Brand Folder (v3)
+# FWUI Brand Folder (v4: Brick & Limestone)
 
 | File | Use |
 |---|---|
 | `brand-guide.pdf` | 4-page guide covering the logo suite, colors, type, and usage rules |
 | `logos/svg/wordmark-primary.svg` | Main logo on white or light backgrounds |
-| `logos/svg/wordmark-reversed.svg` | Main logo on Midnight or dark photos |
+| `logos/svg/wordmark-reversed.svg` | Main logo on Charcoal or dark photos |
 | `logos/svg/wordmark-black.svg` / `wordmark-white.svg` | One-color versions |
 | `logos/svg/badge-primary.svg` / `badge-light.svg` | Round badge: certificates, video bug, stickers, shirts |
 | `logos/svg/icon.svg` | Avatars, favicon, app icon |
@@ -13,5 +13,5 @@
 
 All lettering is converted to outlines, so the files render the same everywhere without fonts installed.
 
-**Colors:** Midnight #0B1426 · Signal Orange #FF5B1F · Limestone #EDE6D8 · Steel #8A97AD
+**Colors:** Charcoal #1C1A19 · Brick Red #B23A26 · Limestone #EFE7DA · Mortar #8C8279
 **Type:** Inter Display Black (headlines/wordmark), Inter (text)

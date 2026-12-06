@@ -4,7 +4,9 @@ from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 OUT=sys.argv[1]; os.makedirs(OUT,exist_ok=True)
-MID="#0B1426"; ORG="#FF5B1F"; LIME="#EDE6D8"; STEEL="#8A97AD"; WHITE="#FFFFFF"
+MID="#1C1A19"; ORG="#B23A26"; LIME="#EFE7DA"; STEEL="#8C8279"; WHITE="#FFFFFF"
+if os.environ.get("FWUI_PALETTE"):
+    import json as _j; _p=_j.loads(os.environ["FWUI_PALETTE"]); MID,ORG,LIME,STEEL=_p["dark"],_p["accent"],_p["light"],_p["muted"]
 FD="/usr/share/fonts/opentype/inter/"
 F_BLACK=TTFont(FD+"InterDisplay-Black.otf"); F_SEMI=TTFont(FD+"Inter-SemiBold.otf"); F_BOLD=TTFont(FD+"Inter-Bold.otf")
 
@@ -143,20 +145,20 @@ def badge(bg, ring, fg, acc):
         pts=" ".join(f"{x+(Ro if i%2==0 else Ri)*math.cos(-math.pi/2+i*math.pi/5):.2f},{y+(Ro if i%2==0 else Ri)*math.sin(-math.pi/2+i*math.pi/5):.2f}" for i in range(10))
         return f'<polygon points="{pts}" fill="{acc}"/>'
     parts.append(star(-(R-33),0,9,3.6)); parts.append(star(R-33,0,9,3.6))
-    # center: skyline + ground line + quad + "TX"
+    # center: skyline + ground line, drone + flight path kept well inside the inner ring (r=R-58)
     sky_d, sky_w, sky_h = skyline(k=0.16, gap=2.6)
-    tw=210; sc=tw/sky_w
-    base=38
+    tw=196; sc=tw/sky_w
+    base=40
     parts.append(f'<path d="{sky_d}" fill="{fg}" fill-rule="evenodd" transform="translate({-tw/2:.2f} {base}) scale({sc:.4f})"/>')
-    parts.append(f'<rect x="{-tw/2-10:.2f}" y="{base}" width="{tw+20}" height="4" fill="{acc}"/>')
-    parts.append(f'<path d="M-112 -40 Q -30 -96 64 -86" fill="none" stroke="{acc}" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="0.1 10"/>')
-    parts.append(quad(84,-86,8,acc,3.2))
+    parts.append(f'<rect x="{-tw/2-8:.2f}" y="{base}" width="{tw+16}" height="4" fill="{acc}"/>')
+    parts.append(f'<path d="M-88 -42 Q -24 -86 36 -76" fill="none" stroke="{acc}" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="0.1 9"/>')
+    parts.append(quad(54,-74,6.5,acc,2.8))
     ttx,tw2=text_path(F_SEMI,"EST. 2026  ·  TEXAS",15,0,0,track=3)
     parts.append(f'<path d="{ttx}" fill="{ring}" transform="translate({-tw2/2:.2f} {base+34})"/>')
     return svg("-204 -204 408 408","".join(parts),"Fort Worth UAS Institute badge")
 
 open(f"{OUT}/badge-primary.svg","w").write(badge(MID,STEEL,LIME,ORG))
-open(f"{OUT}/badge-light.svg","w").write(badge(LIME,"#6B778C",MID,ORG))
+open(f"{OUT}/badge-light.svg","w").write(badge(LIME,STEEL,MID,ORG))
 
 # ---------- ICON (avatar / favicon): skyline + ground line in a rounded square ----------
 sky_d, sky_w, sky_h = skyline(k=0.16, gap=2.6)
