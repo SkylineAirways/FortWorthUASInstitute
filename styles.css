@@ -283,3 +283,4 @@ footer{padding:88px 0 36px}
 .swipe-hint{display:none;font-size:.8rem;color:var(--muted);margin:0 0 10px}
 @media (max-width:760px){.swipe-hint{display:block}}
 .areas .card{border-top:3px solid var(--char)}
+.kicker{align-items:flex-start}.kicker::before{margin-top:.6em}
