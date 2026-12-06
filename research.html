@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research | Fort Worth UAS Institute</title>
+<meta name="description" content="How Fort Worth UAS Institute researches and maintains its course material.">
+<meta property="og:title" content="Research | Fort Worth UAS Institute">
+<meta property="og:description" content="How Fort Worth UAS Institute researches and maintains its course material.">
+<meta name="theme-color" content="#1C1A19">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="masthead"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="Fort Worth UAS Institute home"><img src="assets/wordmark-primary.svg" alt="Fort Worth UAS Institute"></a>
+  <button class="menu-toggle" aria-label="Menu" onclick="document.querySelector('.nav').classList.toggle('open')">Menu</button>
+  <nav class="nav"><a href="training.html">Education</a><a href="research.html" class="on">Research</a><a href="deconfliction.html">Deconfliction</a><a href="about.html">About</a><a href="resources.html">Resources</a><a href="contact.html">Contact</a><a class="btn" href="contact.html#updates">Get updates</a></nav>
+</div></header>
+<main>
+<section class="pagehead" style="padding:0"><div class="wrap">
+  <p class="kicker">Research</p><h1>Where the material comes from</h1><p class="lede">Every lesson is based on primary sources. Here's what we use and how we keep it up to date.</p>
+</div><img class="sky" src="assets/hero-skyline.svg" alt=""></section>
+<section><div class="wrap two">
+  <div><p class="kicker">Sources</p><h2>What we read</h2><p>When a lesson makes a claim about a rule or a procedure, it cites where that comes from. Our main sources are:</p></div>
+  <ul class="checks">
+    <li>14 CFR Part 107, and Part 91 where it applies</li>
+    <li>FAA advisory circulars, especially AC 107-2</li>
+    <li>The Remote Pilot Airman Certification Standards</li>
+    <li>The Aeronautical Information Manual</li>
+    <li>FAA rulemaking, including the 2025 Part 108 proposal</li>
+    <li>NASA ASRS reports and NTSB investigations</li>
+  </ul>
+</div></section>
+
+<section class="s-white"><div class="wrap two">
+  <div><p class="kicker">Incident reports</p><h2>Learning from what's already happened</h2></div>
+  <div><p>Pilots file reports with NASA's Aviation Safety Reporting System when something goes wrong or almost does. Many involve drones, and many involve two aircraft that didn't know the other was there.</p>
+  <p>We read these reports and use them as case studies. Each one covers what happened, what the pilot could have known in advance, and what would have helped. Reports are de-identified, and we don't assign blame.</p></div>
+</div></section>
+
+<section><div class="wrap two">
+  <div><p class="kicker">Keeping lessons current</p><h2>When rules change</h2></div>
+  <div><p>Drone regulations change often. When a rule, advisory circular, or testing standard changes, we update the affected lessons and note the change and its date on the lesson page.</p>
+  <p>We only teach from public information and general industry practice. We don't use any operator's internal or proprietary procedures.</p>
+  <div class="notice" style="margin-top:24px">Our courses are not FAA-approved training and do not replace the FAA knowledge test, the FAA's recurrent training, or your own review of current regulations.</div></div>
+</div></section>
+<section class="signup" id="updates"><div class="wrap">
+  <div><h2>Get updates</h2>
+  <p>We'll email you when the first lessons are ready. The first one is free. No spam, and you can unsubscribe any time.</p></div>
+  <!-- TODO: point action at your email-list provider (Buttondown, MailerLite, Kit) and remove onsubmit -->
+  <form action="#" method="post" onsubmit="this.querySelector('button').textContent='Coming soon';return false;">
+    <label for="email" class="sr">Email</label><input id="email" type="email" name="email" placeholder="Your email address" required>
+    <button class="btn" type="submit">Sign up</button>
+  </form>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <div class="foot">
+    <div><img class="wm" src="assets/wordmark-reversed.svg" alt="Fort Worth UAS Institute"><p>Drone pilot ground school.<br>Fort Worth, Texas.</p></div>
+    <div><h4>Courses</h4><a href="training.html#deconfliction">Deconfliction for Remote Pilots</a><a href="training.html#recurrent">Remote Pilot Recurrent+</a><a href="training.html#ground-school">Remote Pilot Ground School</a></div>
+    <div><h4>Institute</h4><a href="research.html">Research</a><a href="deconfliction.html">Deconfliction</a><a href="about.html">About</a><a href="resources.html">Resources</a></div>
+    <div><h4>Contact</h4><a href="contact.html">Contact &amp; FAQ</a><a href="contact.html#updates">Get updates</a><a href="mailto:hello@fortworthuas.org">hello@fortworthuas.org</a></div>
+  </div>
+  <div class="legal"><span>Fort Worth UAS Institute is an independent drone pilot ground school. It is not affiliated with the City of Fort Worth, any law-enforcement agency, any university, or the FAA. Instructor views are the instructor's own and do not represent any current or former employer. Course content is for training purposes; always consult current FAA regulations and guidance.</span><span>© <span class="yr">2026</span> Fort Worth UAS Institute</span></div>
+</div></footer>
+<script>document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear())</script>
+</body>
+</html>

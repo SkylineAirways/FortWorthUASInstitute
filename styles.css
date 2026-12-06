@@ -117,3 +117,8 @@ footer a{display:block;color:#D9D0C2;text-decoration:none;margin:7px 0}footer a:
  .foot{grid-template-columns:1fr 1fr}.lessons,.res{grid-template-columns:1fr}.legal{flex-direction:column;gap:10px}
 }
 @media (max-width:560px){.wrap{padding:0 20px}.four,.steps,.foot{grid-template-columns:1fr}.masthead .logo img{height:46px}.masthead .wrap{height:72px}.nav{top:75px}.signup form{flex-direction:column}section{padding:68px 0}.hero .wrap{padding-top:72px;padding-bottom:170px}.hero .sky{height:150px}.about .portrait{max-width:260px}}
+/* pillars */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;border-top:2px solid var(--char);padding-top:36px}
+.pillars .pnum{display:block;font-size:.8rem;font-weight:700;color:var(--brick);letter-spacing:.1em;margin-bottom:10px}
+.pillars p{color:var(--muted)}.pillars a{font-weight:600;text-decoration:none}
+@media (max-width:1000px){.pillars{grid-template-columns:1fr;gap:36px}}
