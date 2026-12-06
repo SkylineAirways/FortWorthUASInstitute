@@ -34,6 +34,7 @@ function calc(){
  else if(sum>LOW){lvl='Elevated risk';cls='med';msg='Fly only with mitigations in place and briefed to the crew.'}
  else {lvl='Low risk';cls='low';msg='Proceed with normal procedures.'}
  if(ans===0){lvl='Not started';cls='none';msg='Answer each question yes or no. The score updates as you go.'}
+ else if(ans<total&&!stops.length&&sum<HIGH){lvl='In progress';cls='none';msg='Answer every question for a result. '+(total-ans)+' remaining.'}
  var out=document.getElementById('frat-result');
  out.className='frat-result '+cls;
  out.querySelector('.fr-score').textContent=stops.length?'—':sum;
@@ -49,8 +50,9 @@ function calc(){
  document.getElementById('frat-mitigations').innerHTML=h||'<li class="m-none">No risk items marked yes.</li>';
 }
 document.getElementById('frat-form').addEventListener('change',calc);
-document.getElementById('frat-reset').addEventListener('click',function(){document.getElementById('frat-form').reset();setTimeout(calc,0)});
+function today(){var d=document.getElementById('frat-date'); if(d&&!d.value){var t=new Date();d.value=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')}}
+document.getElementById('frat-reset').addEventListener('click',function(){document.getElementById('frat-form').reset();setTimeout(function(){today();calc()},0)});
 document.getElementById('frat-print').addEventListener('click',function(){window.print()});
-var d=document.getElementById('frat-date'); if(d&&!d.value){var t=new Date();d.value=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')}
+today();
 calc();
 })();

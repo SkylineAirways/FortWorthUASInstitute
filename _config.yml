@@ -38,6 +38,8 @@ defaults:
     values: { sitemap: false }
   - scope: { path: "404.html" }
     values: { sitemap: false }
+  - scope: { path: "brand" }
+    values: { sitemap: false }
 logo: /assets/icon-512.png
 twitter:
   card: summary_large_image

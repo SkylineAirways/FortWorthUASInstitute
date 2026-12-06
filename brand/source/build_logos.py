@@ -87,7 +87,7 @@ def wordmark(fg,accent,sub):
           f'<path d="{sub_d}" fill="{sub}" transform="translate({fx0-sx0:.2f} {y_sub:.2f})"/>')
     pad=capH*0.25
     return svg(f"{fx0-pad:.2f} {top-pad:.2f} {FW+2*pad:.2f} {y_sub-top+2*pad:.2f}",body,"Fort Worth UAS Institute")
-for name,fg,acc,sub in [("wordmark-primary",CHAR,BRICK,BRICK),("wordmark-reversed",WHITE,BRICK,"#CC2E42"),
+for name,fg,acc,sub in [("wordmark-primary",CHAR,BRICK,BRICK),("wordmark-reversed",WHITE,BRICK,"#D7374B"),
                         ("wordmark-black","#000","#000","#000"),("wordmark-white",WHITE,WHITE,WHITE)]:
     open(f"{OUT}/{name}.svg","w").write(wordmark(fg,acc,sub))
 
@@ -111,7 +111,7 @@ def horizontal(fg,accent,sub):
     p=c1*0.2
     return svg(f"{-p:.2f} {-p:.2f} {tx+W1+2*p:.2f} {H+2*p:.2f}",body,"Fort Worth UAS Institute")
 open(f"{OUT}/wordmark-horizontal.svg","w").write(horizontal(CHAR,BRICK,BRICK))
-open(f"{OUT}/wordmark-horizontal-reversed.svg","w").write(horizontal(WHITE,BRICK,"#CC2E42"))
+open(f"{OUT}/wordmark-horizontal-reversed.svg","w").write(horizontal(WHITE,BRICK,"#D7374B"))
 
 # ---------- ICON / FAVICON ----------
 sk=skyline(84,56,gap=84*0.05,only=["Courthouse","Omni","Burnett Plaza","BofA Tower","Wells Fargo","Frost"])

@@ -366,3 +366,28 @@ footer{padding:88px 0 36px}
 @media (max-width:560px){.frat-q.yn{grid-template-columns:1fr;gap:10px}.frat-q.yn .fopt{width:auto;flex:1}}
 @media print{.fr-pdf{display:none}.frat-q.yn{grid-template-columns:1fr auto}}
 .frat-sec{min-width:0}.frat-meta input{min-width:0;width:100%}.frat-meta label{min-width:0}
+/* review pass */
+.ruled::before{content:"";display:block;width:28px;height:2px;background:var(--brick);margin-bottom:20px}
+.pagehead .ruled::before,.s-dark .ruled::before{background:var(--brick-l)}
+.btn.dark{background:var(--char)}.btn.dark:hover{background:#000}
+.nav .btn.on{background:var(--brick-d);color:#fff}
+.steps.plain>div::before{display:none}
+.res-group{margin-top:56px}.res-group:first-child{margin-top:0}
+.res.res3{grid-template-columns:repeat(3,1fr)}
+@media (max-width:1000px){.res.res3{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.res.res3{grid-template-columns:1fr}}
+.pagehead::after,.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--brick)}
+.hero::after{height:8px}
+@media (min-width:1001px){
+ .pagehead .sky{left:auto;right:calc(max(32px,50% - 548px) - 205px);width:840px;height:180px;max-width:none;opacity:.9}
+ .pagehead .wrap{padding-bottom:120px}
+ .pagehead .lede{max-width:32em}
+}
+@media (min-width:1400px){
+ .hero .sky{left:50%;right:auto;transform:translateX(-50%);width:1400px;max-width:none;height:300px}
+}
+.res.res4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:1000px){.res.res4{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.res.res4{grid-template-columns:1fr}}
+.res a{padding:20px 20px}
+.pagehead::after,.hero::after{z-index:1}
