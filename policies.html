@@ -26,6 +26,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="utility"><div class="wrap"><span>Independent unmanned aircraft safety research and education</span><span class="u-links"><a href="/blog/">Research Blog</a><a href="/feed.xml">RSS</a><a href="/contact.html">Contact</a></span></div></div>
 <header class="masthead"><div class="wrap">
   <a class="logo" href="/index.html" aria-label="Fort Worth UAS Institute home"><img src="/assets/wordmark-horizontal.svg" alt="Fort Worth UAS Institute" width="300" height="56"></a>
   <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" onclick="var n=document.getElementById('site-nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">Menu</button>
@@ -73,6 +74,7 @@
   </div>
   <div class="legal"><span>Fort Worth UAS Institute is an independent organization for unmanned aircraft safety education and research. It is not affiliated with or endorsed by the FAA, the City of Fort Worth, any law-enforcement agency, or any university. Views are the author's own and do not represent any current or former employer. Content is for education only; always consult current FAA regulations and guidance. <a href="/policies.html">Policies</a></span><span>© <span class="yr">2026</span> Fort Worth UAS Institute</span></div>
 </div></footer>
-<script>document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear())</script>
+<script>document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear());
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('rv');var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('main section:not(.hero):not(.pagehead) .wrap > *').forEach(function(el){io.observe(el)})}</script>
 </body>
 </html>
