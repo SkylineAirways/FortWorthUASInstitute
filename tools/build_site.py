@@ -5,7 +5,7 @@ import os
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EMAIL="hello@fortworthuas.org"  # TODO: confirm once the mailbox exists
 
-NAV=[("training.html","Education"),("research.html","Research"),("deconfliction.html","Deconfliction"),("about.html","About"),("resources.html","Resources"),("contact.html","Contact")]
+NAV=[("research.html","Research"),("training.html","Education"),("deconfliction.html","Deconfliction"),("about.html","About"),("resources.html","Resources"),("contact.html","Contact")]
 
 def layout(page,title,desc,body):
     nav="".join(f'<a href="{h}"{" class=\"on\"" if h==page else ""}>{t}</a>' for h,t in NAV)
@@ -35,12 +35,12 @@ def layout(page,title,desc,body):
 </main>
 <footer><div class="wrap">
   <div class="foot">
-    <div><img class="wm" src="assets/wordmark-reversed.svg" alt="Fort Worth UAS Institute"><p>Drone pilot ground school.<br>Fort Worth, Texas.</p></div>
-    <div><h4>Courses</h4><a href="training.html#deconfliction">Deconfliction for Remote Pilots</a><a href="training.html#recurrent">Remote Pilot Recurrent+</a><a href="training.html#ground-school">Remote Pilot Ground School</a></div>
-    <div><h4>Institute</h4><a href="research.html">Research</a><a href="deconfliction.html">Deconfliction</a><a href="about.html">About</a><a href="resources.html">Resources</a></div>
+    <div><img class="wm" src="assets/wordmark-reversed.svg" alt="Fort Worth UAS Institute"><p>UAS education and research.<br>Fort Worth, Texas.</p></div>
+    <div><h4>Courses</h4><a href="training.html#deconfliction">Deconfliction for Remote Pilots</a><a href="training.html#recurrent">Remote Pilot Recurrent+</a><a href="training.html#certification">Remote Pilot Certification Course</a></div>
+    <div><h4>Institute</h4><a href="research.html">Research</a><a href="research.html#focus">Focus areas</a><a href="deconfliction.html">Deconfliction</a><a href="about.html">About</a><a href="resources.html">Resources</a></div>
     <div><h4>Contact</h4><a href="contact.html">Contact &amp; FAQ</a><a href="contact.html#updates">Get updates</a><a href="mailto:{EMAIL}">{EMAIL}</a></div>
   </div>
-  <div class="legal"><span>Fort Worth UAS Institute is an independent drone pilot ground school. It is not affiliated with the City of Fort Worth, any law-enforcement agency, any university, or the FAA. Instructor views are the instructor's own and do not represent any current or former employer. Course content is for training purposes; always consult current FAA regulations and guidance.</span><span>© <span class="yr">2026</span> Fort Worth UAS Institute</span></div>
+  <div class="legal"><span>Fort Worth UAS Institute is an independent UAS education and research organization. It is not affiliated with the City of Fort Worth, any law-enforcement agency, any university, or the FAA. Instructor views are the instructor's own and do not represent any current or former employer. Course content is for training purposes; always consult current FAA regulations and guidance.</span><span>© <span class="yr">2026</span> Fort Worth UAS Institute</span></div>
 </div></footer>
 <script>document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear())</script>
 </body>
@@ -54,7 +54,7 @@ def pagehead(kicker,title,lede):
 
 SIGNUP='''<section class="signup" id="updates"><div class="wrap">
   <div><h2>Get updates</h2>
-  <p>We'll email you when the first lessons are ready. The first one is free. No spam, and you can unsubscribe any time.</p></div>
+  <p>We'll email you when we publish new research and when the first lessons are ready. No spam, and you can unsubscribe any time.</p></div>
   <!-- TODO: point action at your email-list provider (Buttondown, MailerLite, Kit) and remove onsubmit -->
   <form action="#" method="post" onsubmit="this.querySelector('button').textContent='Coming soon';return false;">
     <label for="email" class="sr">Email</label><input id="email" type="email" name="email" placeholder="Your email address" required>
@@ -65,33 +65,33 @@ SIGNUP='''<section class="signup" id="updates"><div class="wrap">
 COURSES='''<div class="three">
   <a class="course" href="training.html#deconfliction"><span class="tag hot">First course · 2027</span><h3>Deconfliction for Remote Pilots</h3><p>How to plan around, spot, and give way to other aircraft at low altitude, including drone delivery and BVLOS operations.</p><div class="meta">For current Part 107 pilots · 6 lessons</div></a>
   <a class="course" href="training.html#recurrent"><span class="tag">Late 2027</span><h3>Remote Pilot Recurrent+</h3><p>A refresher for certificated pilots: rule changes since your test, night operations, operations over people, waivers, and writing your own procedures.</p><div class="meta">For current Part 107 pilots · 6 lessons</div></a>
-  <a class="course" href="training.html#ground-school"><span class="tag">Planned · 2028</span><h3>Remote Pilot Ground School</h3><p>Preparation for the Part 107 knowledge test, organized by the FAA Airman Certification Standards.</p><div class="meta">For new remote pilots</div></a>
+  <a class="course" href="training.html#certification"><span class="tag">Planned · 2028</span><h3>Remote Pilot Certification Course</h3><p>Preparation for the Part 107 knowledge test, organized by the FAA Airman Certification Standards.</p><div class="meta">For new remote pilots</div></a>
 </div>'''
 
 pages={}
 
 # ---------------- HOME ----------------
-pages["index.html"]=("Fort Worth UAS Institute | Drone Pilot Ground School",
-"Fort Worth UAS Institute is an independent drone pilot ground school in Fort Worth, Texas, built on research, field experience, and education.",
+pages["index.html"]=("Fort Worth UAS Institute | UAS Education & Research",
+"Fort Worth UAS Institute is an independent UAS education and research organization in Fort Worth, Texas.",
 f'''<section class="hero" style="padding:0"><div class="wrap">
-  <p class="kicker">Drone Pilot Ground School · Fort Worth, Texas</p>
-  <h1>Drone training built on <em>research and real experience.</em></h1>
-  <p class="lede">Fort Worth UAS Institute is an independent ground school for remote pilots. Our courses are written by a working pilot, based on FAA sources and published safety data, and focused on how to fly safely around other aircraft.</p>
-  <div class="actions"><a class="btn" href="training.html">See the courses</a><a class="btn light" href="about.html">About the instructor</a></div>
+  <p class="kicker">UAS Education &amp; Research · Fort Worth, Texas</p>
+  <h1>Studying how drones <em>share the sky.</em></h1>
+  <p class="lede">Fort Worth UAS Institute is an independent organization for UAS education and research. We study how small drones operate alongside other aircraft at low altitude, and turn what we learn into free articles and courses for remote pilots.</p>
+  <div class="actions"><a class="btn" href="research.html">Our research</a><a class="btn light" href="training.html">Education</a></div>
 </div><img class="sky" src="assets/hero-skyline.svg" alt=""></section>
 
 <section><div class="wrap">
   <p class="kicker">How the Institute works</p>
   <h2 style="max-width:18em;margin-bottom:48px">Research, experience, and education</h2>
   <div class="pillars">
-    <div><span class="pnum">01</span><h3>Research</h3><p>Lessons start with the source material: 14 CFR, FAA advisory circulars, the Airman Certification Standards, and published incident reports. Each lesson lists what it's based on, and when a rule changes we update the lesson.</p><a href="research.html">Our research →</a></div>
-    <div><span class="pnum">02</span><h3>Experience</h3><p>The instructor has worked in UAS flight testing and in Part 135 drone operations as a crewmember, remote pilot, and repairman. Lessons include what that work actually looks like, not just what the regulations say.</p><a href="about.html">About the instructor →</a></div>
-    <div><span class="pnum">03</span><h3>Education</h3><p>Short video lessons with a handout, a quiz, and a checklist or exercise you can use on your next flight. Online and self-paced, with some lessons free.</p><a href="training.html">See the courses →</a></div>
+    <div><span class="pnum">01</span><h3>Research</h3><p>We review FAA rules, incident reports, and published studies on low-altitude operations, with a focus on deconfliction between drones and other aircraft. Findings are published as short, free articles.</p><a href="research.html">Focus areas →</a></div>
+    <div><span class="pnum">02</span><h3>Experience</h3><p>The instructor has worked in UAS flight testing and in Part 135 drone operations as a crewmember, remote pilot, and repairman. That field work shapes both the research questions and how the material is taught.</p><a href="about.html">About the founder →</a></div>
+    <div><span class="pnum">03</span><h3>Education</h3><p>Free articles and briefings for anyone, plus online courses for remote pilots. Each lesson is a short video with a handout, a quiz, and its sources.</p><a href="training.html">Education →</a></div>
   </div>
 </div></section>
 
 <section class="s-white"><div class="wrap">
-  <div class="head-row"><div><p class="kicker">Courses</p><h2>What we're building</h2></div><p class="lede" style="font-size:1.08rem">The first course is for pilots who already hold a Part 107 certificate. A full ground school for new pilots follows in 2028.</p></div>
+  <div class="head-row"><div><p class="kicker">Education</p><h2>Courses in development</h2></div><p class="lede" style="font-size:1.08rem">Courses are one part of what we do. The first is for pilots who already hold a Part 107 certificate.</p></div>
   {COURSES}
   <p style="margin-top:28px"><a href="training.html">Full course outlines →</a></p>
 </div></section>
@@ -99,21 +99,21 @@ f'''<section class="hero" style="padding:0"><div class="wrap">
 <section class="s-dark"><div class="wrap two">
   <div><p class="kicker" style="color:var(--brick-l)">Why deconfliction</p><h2>Low-altitude airspace is getting busier.</h2></div>
   <div><p>Delivery drones now fly regular routes in parts of North Texas. Helicopters, ag aircraft, and light aircraft still operate low. The FAA has proposed a rule, Part 108, that would make beyond-visual-line-of-sight flights more common.</p>
-  <p>The Part 107 test covers right-of-way rules but spends little time on how to actually find and avoid other traffic. That's the gap our first course is meant to fill.</p>
+  <p>The Part 107 test covers right-of-way rules but spends little time on how to actually find and avoid other traffic. That gap is where our research starts, and it's what our first course covers.</p>
   <p><a href="deconfliction.html" style="color:var(--brick-l)">More on deconfliction →</a></p></div>
 </div></section>
 
 <section><div class="wrap about">
   <div class="portrait">Instructor photo<br>(assets/instructor.jpg)</div>
-  <div><p class="kicker">Founder &amp; Lead Instructor</p><h2>Jonathan Pallmann</h2>
+  <div><p class="kicker">Founder</p><h2>Jonathan Pallmann</h2>
   <p class="lede" style="font-size:1.1rem">Commercial pilot, Part 107 remote pilot, and CFI candidate, with experience in UAS flight testing and Part 135 drone operations.</p>
   <p><a href="about.html">Read more →</a></p></div>
 </div></section>
 {SIGNUP}''')
 
 # ---------------- EDUCATION ----------------
-pages["training.html"]=("Courses | Fort Worth UAS Institute","Courses from Fort Worth UAS Institute: Deconfliction for Remote Pilots, Remote Pilot Recurrent+, and Remote Pilot Ground School.",
-pagehead("Education","Courses","Online, self-paced video courses. Each lesson comes with a handout, a short quiz, and a list of the sources it's based on.")+f'''
+pages["training.html"]=("Education | Fort Worth UAS Institute","Education from Fort Worth UAS Institute: free articles and online courses for remote pilots.",
+pagehead("Education","Education","Free articles based on our research, and online courses for remote pilots who want to go further.")+f'''
 <section><div class="wrap">{COURSES}</div></section>
 <section class="s-white"><div class="wrap">
   <div class="course-row" id="deconfliction"><div class="side"><span class="tag hot">Planned for 2027</span><h3>Deconfliction for Remote Pilots</h3><p>For current Part 107 pilots<br>6 lessons · online</p></div>
@@ -124,7 +124,7 @@ pagehead("Education","Courses","Online, self-paced video courses. Each lesson co
   <div><p>The FAA's free online recurrent training keeps your certificate current. This course is for pilots who want more depth on the operations that come up in real work.</p>
   <ol class="lessons"><li class="free">What's Changed Since Your 107 Test</li><li>Night Operations</li><li>Operations Over People</li><li>Waivers &amp; LAANC in Practice</li><li>Writing Your Own SOPs &amp; Checklists</li><li>Airmanship &amp; Human Factors</li></ol></div></div>
 
-  <div class="course-row" id="ground-school"><div class="side"><span class="tag">Planned · 2028</span><h3>Remote Pilot Ground School</h3><p>For new remote pilots<br>online</p></div>
+  <div class="course-row" id="certification"><div class="side"><span class="tag">Planned · 2028</span><h3>Remote Pilot Certification Course</h3><p>For new remote pilots<br>online</p></div>
   <div><p>Preparation for the Part 107 knowledge test, organized by the areas of the Remote Pilot Airman Certification Standards.</p>
   <ol class="lessons"><li>Regulations</li><li>Airspace Classification &amp; Requirements</li><li>Weather &amp; Micrometeorology</li><li>Loading &amp; Performance</li><li>Operations &amp; Emergency Procedures</li><li>Aeronautical Decision-Making &amp; Physiology</li></ol></div></div>
 </div></section>
@@ -141,10 +141,20 @@ pagehead("Education","Courses","Online, self-paced video courses. Each lesson co
 '''+SIGNUP)
 
 # ---------------- RESEARCH ----------------
-pages["research.html"]=("Research | Fort Worth UAS Institute","How Fort Worth UAS Institute researches and maintains its course material.",
-pagehead("Research","Where the material comes from","Every lesson is based on primary sources. Here's what we use and how we keep it up to date.")+'''
+pages["research.html"]=("Research | Fort Worth UAS Institute","Research focus areas at Fort Worth UAS Institute: drone and manned aircraft encounters, mixed low-altitude operations, and rules in progress.",
+pagehead("Research","Research","We study how small drones operate alongside other aircraft at low altitude, and publish what we find in plain language.")+'''
+<section id="focus"><div class="wrap">
+  <div class="head-row"><div><p class="kicker">Focus areas</p><h2>What we're studying</h2></div><p class="lede" style="font-size:1.08rem">Our work starts with public data: FAA rules and rulemaking, NASA ASRS reports, and NTSB investigations. We publish findings as short, free articles.</p></div>
+  <div class="two" style="gap:24px">
+    <div class="card"><h4>Drone and manned aircraft encounters</h4><p>What reported encounters between small drones and other aircraft have in common: altitude, location, phase of flight, and what each pilot knew beforehand.</p></div>
+    <div class="card"><h4>Mixed low-altitude operations</h4><p>How Part 107 flights, Part 135 drone delivery, and BVLOS operations use the same airspace, and what tools like Remote ID, LAANC, and UTM do and don't solve.</p></div>
+    <div class="card"><h4>Rules in progress</h4><p>Tracking Part 108 and other rule changes, and explaining what they mean for working remote pilots.</p></div>
+    <div class="card"><h4>Practices for small operators</h4><p>Checklists, procedures, and safety management that work for a one- or two-person operation.</p></div>
+  </div>
+</div></section>
+
 <section><div class="wrap two">
-  <div><p class="kicker">Sources</p><h2>What we read</h2><p>When a lesson makes a claim about a rule or a procedure, it cites where that comes from. Our main sources are:</p></div>
+  <div><p class="kicker">Sources</p><h2>What we work from</h2><p>Every article and lesson cites where its claims come from. Our main sources are:</p></div>
   <ul class="checks">
     <li>14 CFR Part 107, and Part 91 where it applies</li>
     <li>FAA advisory circulars, especially AC 107-2</li>
@@ -155,15 +165,15 @@ pagehead("Research","Where the material comes from","Every lesson is based on pr
   </ul>
 </div></section>
 
-<section class="s-white"><div class="wrap two">
+<section><div class="wrap two">
   <div><p class="kicker">Incident reports</p><h2>Learning from what's already happened</h2></div>
   <div><p>Pilots file reports with NASA's Aviation Safety Reporting System when something goes wrong or almost does. Many involve drones, and many involve two aircraft that didn't know the other was there.</p>
-  <p>We read these reports and use them as case studies. Each one covers what happened, what the pilot could have known in advance, and what would have helped. Reports are de-identified, and we don't assign blame.</p></div>
+  <p>We review these reports for patterns and use them as case studies. Each one covers what happened, what the pilot could have known in advance, and what would have helped. Reports are de-identified, and we don't assign blame.</p></div>
 </div></section>
 
-<section><div class="wrap two">
-  <div><p class="kicker">Keeping lessons current</p><h2>When rules change</h2></div>
-  <div><p>Drone regulations change often. When a rule, advisory circular, or testing standard changes, we update the affected lessons and note the change and its date on the lesson page.</p>
+<section class="s-white"><div class="wrap two">
+  <div><p class="kicker">Keeping material current</p><h2>When rules change</h2></div>
+  <div><p>Drone regulations change often. When a rule, advisory circular, or testing standard changes, we update the affected articles and lessons and note the change and its date.</p>
   <p>We only teach from public information and general industry practice. We don't use any operator's internal or proprietary procedures.</p>
   <div class="notice" style="margin-top:24px">Our courses are not FAA-approved training and do not replace the FAA knowledge test, the FAA's recurrent training, or your own review of current regulations.</div></div>
 </div></section>
@@ -204,16 +214,16 @@ pagehead("Deconfliction","Flying safely around other aircraft","Deconfliction is
 
 # ---------------- ABOUT ----------------
 pages["about.html"]=("About | Fort Worth UAS Institute","About Fort Worth UAS Institute and its founder and lead instructor, Jonathan Pallmann.",
-pagehead("About","About the Institute","An independent drone pilot ground school in Fort Worth, Texas.")+'''
+pagehead("About","About the Institute","An independent UAS education and research organization in Fort Worth, Texas.")+'''
 <section><div class="wrap two">
-  <div><p class="kicker">Why it exists</p><h2>Passing the test is where training should start.</h2></div>
+  <div><p class="kicker">Why it exists</p><h2>Low-altitude airspace is changing faster than training is.</h2></div>
   <div><p>The Part 107 knowledge test checks that a pilot knows the rules. It doesn't teach much about planning a real job, working with a crew, or spotting a helicopter in time.</p>
-  <p>Fort Worth UAS Institute was started to teach those things, using published research and the instructor's own experience in drone operations.</p></div>
+  <p>Fort Worth UAS Institute was started to study those problems and share what we learn, through published research, free articles, and courses, drawing on the founder's own experience in drone operations.</p></div>
 </div></section>
 
 <section class="s-white" id="instructor"><div class="wrap about">
   <div class="portrait">Instructor photo<br>(assets/instructor.jpg)</div>
-  <div><p class="kicker">Founder &amp; Lead Instructor</p><h2>Jonathan Pallmann</h2>
+  <div><p class="kicker">Founder</p><h2>Jonathan Pallmann</h2>
   <p>Jonathan Pallmann is a commercial pilot and FAA-certificated remote pilot. Jonathan holds a Commercial Pilot certificate with airplane single-engine land, multi-engine land, and instrument ratings, holds a Part 107 Remote Pilot certificate, and is working toward a Certified Flight Instructor certificate.</p>
   <p>Beyond the Part 107 certificate, Jonathan brings hands-on experience in UAS flight testing and in Part 135 small UAS operations, having served as a Ground Supporting Crewmember, Remote Pilot, and Repairman.</p>
   <p>Jonathan started the Institute to share what that work has taught: how operations really run, where the risks are, and how other aircraft fit in. Jonathan is also a photographer, videographer, and flight simulation enthusiast, and produces the Institute's video lessons.</p>
@@ -264,8 +274,8 @@ pagehead("Contact","Contact","Questions about the courses or training for a team
 '''+SIGNUP+f'''
 <section id="faq" class="s-white"><div class="wrap" style="max-width:860px">
   <p class="kicker">FAQ</p><h2>Frequently asked questions</h2>
-  <details><summary>Who are the courses for?</summary><p>The first courses are for pilots who already hold a Part 107 certificate. A full ground school for new pilots is planned for 2028.</p></details>
-  <details><summary>Is this FAA-approved training?</summary><p>No. The Institute is an independent ground school. Our courses add to, but do not replace, the FAA knowledge test and the FAA's free online recurrent training. A certificate of completion from the Institute is not an FAA certificate.</p></details>
+  <details><summary>Who are the courses for?</summary><p>The first courses are for pilots who already hold a Part 107 certificate. A course for new pilots preparing for the knowledge test is planned for 2028.</p></details>
+  <details><summary>Is this FAA-approved training?</summary><p>No. The Institute is an independent organization. Our courses add to, but do not replace, the FAA knowledge test and the FAA's free online recurrent training. A certificate of completion from the Institute is not an FAA certificate.</p></details>
   <details><summary>How much does it cost?</summary><p>Some lessons are free. Prices for full courses will be posted before the first course opens.</p></details>
   <details><summary>How are courses delivered?</summary><p>Online and self-paced. Each lesson is a short video with a handout and a quiz.</p></details>
   <details><summary>When does training start?</summary><p>Deconfliction for Remote Pilots is planned for 2027, with Remote Pilot Recurrent+ later that year. Sign up for updates to hear when lessons are ready.</p></details>
