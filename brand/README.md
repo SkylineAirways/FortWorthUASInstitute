@@ -1,4 +1,4 @@
-# FWUI Brand Folder (v5: Bahnschrift wordmark, Brick & Limestone)
+# FWUI Brand Folder (v5: Bahnschrift wordmark, Charcoal & Crimson)
 
 | File | Use |
 |---|---|
@@ -14,5 +14,5 @@
 
 All lettering is converted to outlines, so the files render the same everywhere without fonts installed.
 
-**Colors:** Charcoal #1C1A19 · Brick Red #B23A26 · Limestone #EFE7DA · Mortar #8C8279
+**Colors:** Charcoal #1E1F21 · Crimson #A51C30 · Silver #ECEBE8 · Steel Gray #87888B
 **Type:** Bahnschrift Bold/SemiBold (wordmark, print headlines; Windows-supplied Microsoft font: OK for logos and print, not allowed as a hosted web font). Website headlines: Bahnschrift where installed, Barlow (free) elsewhere. Text: Inter.

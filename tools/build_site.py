@@ -37,7 +37,7 @@ def layout(page,title,desc,body,jekyll=False):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {meta}
-<meta name="theme-color" content="#1C1A19">
+<meta name="theme-color" content="#1E1F21">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
