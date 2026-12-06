@@ -6,13 +6,13 @@ Plain static site (HTML + CSS, no build step). Hosted free on GitHub Pages.
 index.html      home page
 404.html        "Off course" page
 styles.css      all styling (brand colors at the top)
-assets/         crest.svg, wordmark.svg, favicon.svg
+assets/         mark.svg (logo), lockup-horizontal.svg, hero-skyline.svg, favicon.svg, concepts/ (alternates)
 .nojekyll       tells GitHub Pages to serve files as-is
 ```
 
 ## Edit checklist (things only you can fill in)
 - [ ] `index.html` → "Jonathan [Last name]"
-- [ ] Instructor photo: save as `assets/instructor.jpg`, then replace the `<div class="photo-ph">…</div>` with `<img src="assets/instructor.jpg" alt="Jonathan, FWUI instructor">`
+- [ ] Instructor photo: save as `assets/instructor.jpg`, then replace the `<div class="photo">…</div>` with `<img src="assets/instructor.jpg" alt="Jonathan, FWUI instructor">`
 - [ ] Email address in the footer (`hello@example.com`)
 - [ ] Email signup form: create a free list (Buttondown, MailerLite, or Kit), then paste its form URL into the `<form action="…">` and remove the `onsubmit` alert
 - [ ] Decide whether to name your employer in the bio (currently "drone delivery operations")
