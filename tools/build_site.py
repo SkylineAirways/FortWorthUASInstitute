@@ -1,23 +1,23 @@
 """Builds the static FWUI site pages from one shared layout.
 Run from the repo root:  python3 tools/build_site.py
 Edit page content below, re-run, commit the generated .html files."""
-import os
+import os, re
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EMAIL="hello@fortworthuas.org"  # TODO: confirm once the mailbox exists
 
-NAV=[("research.html","Research"),("training.html","Education"),("about.html","About"),("resources.html","Resources"),("contact.html","Contact")]
+NAV=[("research.html","Research"),("blog/","Blog"),("training.html","Education"),("about.html","About"),("resources.html","Resources"),("contact.html","Contact")]
 
-def layout(page,title,desc,body):
+def layout(page,title,desc,body,jekyll=False):
     nav="".join(f'<a href="{h}"{" class=\"on\"" if h==page else ""}>{t}</a>' for h,t in NAV)
-    return f'''<!DOCTYPE html>
+    html=f'''<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title}</title>
+{"{% seo %}{% feed_meta %}" if jekyll else f'''<title>{title}</title>
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{title}">
-<meta property="og:description" content="{desc}">
+<meta property="og:description" content="{desc}">'''}
 <meta name="theme-color" content="#1C1A19">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,7 +37,7 @@ def layout(page,title,desc,body):
   <div class="foot">
     <div><img class="wm" src="assets/wordmark-reversed.svg" alt="Fort Worth UAS Institute"><p>Unmanned aircraft safety education and research.<br>Fort Worth, Texas.</p></div>
     <div><h4>Courses</h4><a href="training.html#deconfliction">Deconfliction for Remote Pilots</a><a href="training.html#recurrent">Remote Pilot Recurrent+</a><a href="training.html#certification">Remote Pilot Certification Course</a></div>
-    <div><h4>Institute</h4><a href="research.html">Research</a><a href="research.html#focus">Focus areas</a><a href="deconfliction.html">Deconfliction</a><a href="about.html">About</a><a href="resources.html">Resources</a></div>
+    <div><h4>Institute</h4><a href="research.html">Research</a><a href="blog/">Research Blog</a><a href="deconfliction.html">Deconfliction</a><a href="about.html">About</a><a href="resources.html">Resources</a></div>
     <div><h4>Contact</h4><a href="contact.html">Contact &amp; FAQ</a><a href="contact.html#updates">Get updates</a><a href="mailto:{EMAIL}">{EMAIL}</a></div>
   </div>
   <div class="legal"><span>Fort Worth UAS Institute is an independent organization for unmanned aircraft safety education and research. It is not affiliated with the City of Fort Worth, any law-enforcement agency, any university, or the FAA. Instructor views are the instructor's own and do not represent any current or former employer. Course content is for training purposes; always consult current FAA regulations and guidance.</span><span>© <span class="yr">2026</span> Fort Worth UAS Institute</span></div>
@@ -46,6 +46,7 @@ def layout(page,title,desc,body):
 </body>
 </html>
 '''
+    return re.sub(r'(href|src)="(?!https?:|mailto:|#|/|\{)', r'\1="/', html)
 
 def pagehead(kicker,title,lede):
     return f'''<section class="pagehead" style="padding:0"><div class="wrap">
@@ -155,6 +156,8 @@ pagehead("Research","Research","We study how unmanned aircraft accidents and clo
   </div>
 </div></section>
 
+<section class="s-white"><div class="wrap center"><h2>Read the research</h2><p class="lede">Findings are published on the Research Blog, and every post is searchable.</p><div class="actions" style="justify-content:center"><a class="btn" href="blog/">Go to the blog</a></div></div></section>
+
 <section><div class="wrap two">
   <div><p class="kicker">Sources</p><h2>What we work from</h2><p>Every article and lesson cites where its claims come from. Our main sources are:</p></div>
   <ul class="checks">
@@ -167,13 +170,13 @@ pagehead("Research","Research","We study how unmanned aircraft accidents and clo
   </ul>
 </div></section>
 
-<section><div class="wrap two">
+<section class="s-white"><div class="wrap two">
   <div><p class="kicker">Incident reports</p><h2>Learning from what's already happened</h2></div>
   <div><p>Pilots file reports with NASA's Aviation Safety Reporting System when something goes wrong or almost does. Many involve drones, and many involve two aircraft that didn't know the other was there.</p>
   <p>We review these reports for patterns and use them as case studies. Each one covers what happened, what the pilot could have known in advance, and what would have helped. Reports are de-identified, and we don't assign blame.</p></div>
 </div></section>
 
-<section class="s-white"><div class="wrap two">
+<section><div class="wrap two">
   <div><p class="kicker">Keeping material current</p><h2>When rules change</h2></div>
   <div><p>Drone regulations change often. When a rule, advisory circular, or testing standard changes, we update the affected articles and lessons and note the change and its date.</p>
   <p>We only teach from public information and general industry practice. We don't use any operator's internal or proprietary procedures.</p>
@@ -294,3 +297,99 @@ open(os.path.join(ROOT,"404.html"),"w").write('''<!DOCTYPE html><html lang="en">
 <body><section class="hero" style="padding:0"><div class="wrap"><img src="/assets/wordmark-reversed.svg" alt="Fort Worth UAS Institute" style="width:220px;margin-bottom:48px"><p class="kicker">Error 404</p><h1>Off <em>course.</em></h1><p class="lede">That page isn't on the chart. Head back to base.</p><div class="actions"><a class="btn" href="/">Return home</a></div></div><img class="sky" src="/assets/hero-skyline.svg" alt=""></section></body></html>
 ''')
 print("built", list(pages))
+
+# ---------------- BLOG (Jekyll) ----------------
+# Posts are Markdown files in _posts/. GitHub Pages builds them with Jekyll.
+os.makedirs(os.path.join(ROOT,"_layouts"),exist_ok=True)
+os.makedirs(os.path.join(ROOT,"blog"),exist_ok=True)
+
+DEFAULT_BODY='{{ content }}'
+default=layout("{{ page.nav }}","","",DEFAULT_BODY,jekyll=True)
+# active nav highlight for blog pages
+default=default.replace('<a href="/blog/">Blog</a>','<a href="/blog/"{% if page.nav == "blog" %} class="on"{% endif %}>Blog</a>')
+open(os.path.join(ROOT,"_layouts","default.html"),"w").write(default)
+
+POST='''---
+layout: default
+nav: blog
+---
+<section class="pagehead post-head" style="padding:0"><div class="wrap">
+  <p class="kicker"><a href="/blog/">Research Blog</a></p>
+  <h1>{{ page.title }}</h1>
+  {% if page.description %}<p class="lede">{{ page.description }}</p>{% endif %}
+  <p class="post-meta">{{ page.author | default: "Jonathan Pallmann" }} · <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>{% if page.tags.size > 0 %} · {{ page.tags | join: ", " }}{% endif %}</p>
+</div></section>
+<section><div class="wrap">
+  <article class="prose">{{ content }}</article>
+  <div class="post-foot">
+    <p class="notice">This article is for education and research. It is not legal or regulatory advice. Always check current FAA regulations and guidance.</p>
+    <p><a href="/blog/">← All posts</a></p>
+  </div>
+</div></section>
+'''
+open(os.path.join(ROOT,"_layouts","post.html"),"w").write(POST)
+
+BLOG='''---
+layout: default
+nav: blog
+title: Research Blog
+description: Research articles on unmanned aircraft safety from Fort Worth UAS Institute.
+---
+<section class="pagehead" style="padding:0"><div class="wrap">
+  <p class="kicker">Research Blog</p><h1>Research Blog</h1>
+  <p class="lede">Articles on unmanned aircraft safety: accident and incident reviews, human factors, equipment, deconfliction, and rule changes.</p>
+</div><img class="sky" src="/assets/hero-skyline.svg" alt=""></section>
+<section><div class="wrap blog">
+  <div class="search">
+    <label for="q" class="sr">Search posts</label>
+    <input id="q" type="search" placeholder="Search posts by title, topic, or text" autocomplete="off">
+    <p id="count" class="search-count"></p>
+  </div>
+  {% if site.posts.size > 0 %}
+  <div class="post-list" id="posts">
+  {% for post in site.posts %}
+    <a class="post-card" href="{{ post.url }}" data-id="{{ forloop.index0 }}">
+      <p class="post-meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time>{% if post.tags.size > 0 %} · {{ post.tags | join: ", " }}{% endif %}</p>
+      <h3>{{ post.title }}</h3>
+      <p>{{ post.description | default: post.excerpt | strip_html | truncatewords: 40 }}</p>
+    </a>
+  {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty card"><h4>No posts yet</h4><p>The first research articles are on the way. <a href="/contact.html#updates">Sign up for updates</a> to hear when they're published.</p></div>
+  {% endif %}
+  <p class="empty-search card" id="none" hidden>No posts match your search.</p>
+  <p class="feed-link"><a href="/feed.xml">RSS feed</a></p>
+</div></section>
+<script>
+(function(){
+  var q=document.getElementById('q'),cards=[].slice.call(document.querySelectorAll('.post-card')),none=document.getElementById('none'),count=document.getElementById('count'),idx=null;
+  function norm(t){return (t||'').toLowerCase();}
+  function load(){if(idx)return Promise.resolve(idx);return fetch('/search.json').then(function(r){return r.json()}).then(function(d){idx=d;return d;});}
+  function run(){
+    var terms=norm(q.value).split(/\\s+/).filter(Boolean);
+    if(!terms.length){cards.forEach(function(c){c.hidden=false});none.hidden=true;count.textContent='';history.replaceState(null,'',location.pathname);return;}
+    load().then(function(d){
+      var n=0;
+      cards.forEach(function(c){var p=d[+c.dataset.id];var hay=norm(p.title+' '+p.description+' '+p.tags+' '+p.content);
+        var ok=terms.every(function(t){return hay.indexOf(t)>-1});c.hidden=!ok;if(ok)n++;});
+      none.hidden=n>0||!cards.length; if(!cards.length){none.hidden=false;}
+      count.textContent=n+(n===1?' post':' posts')+' found';
+      history.replaceState(null,'','?q='+encodeURIComponent(q.value));
+    });
+  }
+  q.addEventListener('input',run);
+  var m=location.search.match(/[?&]q=([^&]*)/);if(m){q.value=decodeURIComponent(m[1].replace(/\\+/g,' '));run();}
+})();
+</script>
+'''
+open(os.path.join(ROOT,"blog","index.html"),"w").write(BLOG)
+
+SEARCH='''---
+layout: null
+sitemap: false
+---
+[{% for post in site.posts %}{"title":{{ post.title | jsonify }},"url":{{ post.url | jsonify }},"date":{{ post.date | date: "%Y-%m-%d" | jsonify }},"description":{{ post.description | jsonify }},"tags":{{ post.tags | join: " " | jsonify }},"content":{{ post.content | strip_html | normalize_whitespace | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]
+'''
+open(os.path.join(ROOT,"search.json"),"w").write(SEARCH)
+print("built blog")

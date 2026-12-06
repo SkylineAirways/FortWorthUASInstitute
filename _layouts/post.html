@@ -1,0 +1,17 @@
+---
+layout: default
+nav: blog
+---
+<section class="pagehead post-head" style="padding:0"><div class="wrap">
+  <p class="kicker"><a href="/blog/">Research Blog</a></p>
+  <h1>{{ page.title }}</h1>
+  {% if page.description %}<p class="lede">{{ page.description }}</p>{% endif %}
+  <p class="post-meta">{{ page.author | default: "Jonathan Pallmann" }} · <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>{% if page.tags.size > 0 %} · {{ page.tags | join: ", " }}{% endif %}</p>
+</div></section>
+<section><div class="wrap">
+  <article class="prose">{{ content }}</article>
+  <div class="post-foot">
+    <p class="notice">This article is for education and research. It is not legal or regulatory advice. Always check current FAA regulations and guidance.</p>
+    <p><a href="/blog/">← All posts</a></p>
+  </div>
+</div></section>

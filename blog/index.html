@@ -1,0 +1,53 @@
+---
+layout: default
+nav: blog
+title: Research Blog
+description: Research articles on unmanned aircraft safety from Fort Worth UAS Institute.
+---
+<section class="pagehead" style="padding:0"><div class="wrap">
+  <p class="kicker">Research Blog</p><h1>Research Blog</h1>
+  <p class="lede">Articles on unmanned aircraft safety: accident and incident reviews, human factors, equipment, deconfliction, and rule changes.</p>
+</div><img class="sky" src="/assets/hero-skyline.svg" alt=""></section>
+<section><div class="wrap blog">
+  <div class="search">
+    <label for="q" class="sr">Search posts</label>
+    <input id="q" type="search" placeholder="Search posts by title, topic, or text" autocomplete="off">
+    <p id="count" class="search-count"></p>
+  </div>
+  {% if site.posts.size > 0 %}
+  <div class="post-list" id="posts">
+  {% for post in site.posts %}
+    <a class="post-card" href="{{ post.url }}" data-id="{{ forloop.index0 }}">
+      <p class="post-meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time>{% if post.tags.size > 0 %} · {{ post.tags | join: ", " }}{% endif %}</p>
+      <h3>{{ post.title }}</h3>
+      <p>{{ post.description | default: post.excerpt | strip_html | truncatewords: 40 }}</p>
+    </a>
+  {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty card"><h4>No posts yet</h4><p>The first research articles are on the way. <a href="/contact.html#updates">Sign up for updates</a> to hear when they're published.</p></div>
+  {% endif %}
+  <p class="empty-search card" id="none" hidden>No posts match your search.</p>
+  <p class="feed-link"><a href="/feed.xml">RSS feed</a></p>
+</div></section>
+<script>
+(function(){
+  var q=document.getElementById('q'),cards=[].slice.call(document.querySelectorAll('.post-card')),none=document.getElementById('none'),count=document.getElementById('count'),idx=null;
+  function norm(t){return (t||'').toLowerCase();}
+  function load(){if(idx)return Promise.resolve(idx);return fetch('/search.json').then(function(r){return r.json()}).then(function(d){idx=d;return d;});}
+  function run(){
+    var terms=norm(q.value).split(/\s+/).filter(Boolean);
+    if(!terms.length){cards.forEach(function(c){c.hidden=false});none.hidden=true;count.textContent='';history.replaceState(null,'',location.pathname);return;}
+    load().then(function(d){
+      var n=0;
+      cards.forEach(function(c){var p=d[+c.dataset.id];var hay=norm(p.title+' '+p.description+' '+p.tags+' '+p.content);
+        var ok=terms.every(function(t){return hay.indexOf(t)>-1});c.hidden=!ok;if(ok)n++;});
+      none.hidden=n>0||!cards.length; if(!cards.length){none.hidden=false;}
+      count.textContent=n+(n===1?' post':' posts')+' found';
+      history.replaceState(null,'','?q='+encodeURIComponent(q.value));
+    });
+  }
+  q.addEventListener('input',run);
+  var m=location.search.match(/[?&]q=([^&]*)/);if(m){q.value=decodeURIComponent(m[1].replace(/\+/g,' '));run();}
+})();
+</script>

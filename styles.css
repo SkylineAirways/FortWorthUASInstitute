@@ -122,3 +122,24 @@ footer a{display:block;color:#D9D0C2;text-decoration:none;margin:7px 0}footer a:
 .pillars .pnum{display:block;font-size:.8rem;font-weight:700;color:var(--brick);letter-spacing:.1em;margin-bottom:10px}
 .pillars p{color:var(--muted)}.pillars a{font-weight:600;text-decoration:none}
 @media (max-width:1000px){.pillars{grid-template-columns:1fr;gap:36px}}
+/* blog */
+.blog{max-width:860px}
+.search input{width:100%;font:inherit;font-size:1.05rem;padding:15px 18px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.search input:focus{outline:2px solid var(--brick);outline-offset:1px}
+.search-count{color:var(--muted);font-size:.9rem;margin:10px 0 0;min-height:1.2em}
+.post-list{display:grid;gap:16px;margin-top:20px}
+.post-card{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:26px 28px;text-decoration:none;color:var(--ink)}
+.post-card:hover{border-color:var(--brick);color:var(--ink)}.post-card:hover h3{color:var(--brick)}
+.post-card h3{margin:.2em 0 .35em}.post-card p{margin:0;color:var(--muted)}
+.post-meta{font-size:.85rem;color:var(--mortar);margin:0}
+.post-card .post-meta{margin-bottom:4px}
+.pagehead .post-meta{color:#A79C8F;margin-top:18px}
+.post-head .wrap{padding-bottom:72px}.pagehead .kicker a{color:inherit;text-decoration:none}
+.empty,.empty-search{margin-top:20px}.feed-link{margin-top:28px;font-size:.9rem}
+.prose{max-width:720px;font-size:1.08rem;line-height:1.75}
+.prose h2{font-size:1.7rem;margin:1.6em 0 .5em}.prose h3{font-size:1.3rem;margin:1.4em 0 .4em}
+.prose img{border-radius:8px;margin:1.5em 0}.prose blockquote{font-size:1.15rem;font-weight:500;color:var(--char);border-left:4px solid var(--brick);padding:4px 0 4px 20px;margin:1.5em 0;max-width:none;letter-spacing:0}
+.prose table{border-collapse:collapse;width:100%;font-size:.95rem}.prose th,.prose td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}
+.prose code{background:#fff;border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:.9em}
+.post-foot{max-width:720px;margin-top:48px}
+[hidden]{display:none!important}
