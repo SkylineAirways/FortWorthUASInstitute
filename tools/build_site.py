@@ -21,12 +21,12 @@ def layout(page,title,desc,body,jekyll=False):
 <meta name="theme-color" content="#1C1A19">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header class="masthead"><div class="wrap">
-  <a class="logo" href="index.html" aria-label="Fort Worth UAS Institute home"><img src="assets/wordmark-primary.svg" alt="Fort Worth UAS Institute"></a>
+  <a class="logo" href="index.html" aria-label="Fort Worth UAS Institute home"><img src="assets/wordmark-horizontal.svg" alt="Fort Worth UAS Institute"></a>
   <button class="menu-toggle" aria-label="Menu" onclick="document.querySelector('.nav').classList.toggle('open')">Menu</button>
   <nav class="nav">{nav}<a class="btn" href="contact.html#updates">Get updates</a></nav>
 </div></header>
@@ -293,7 +293,7 @@ for fn,(t,d,b) in pages.items():
 for old,new in {"institute.html":"about.html","academics.html":"training.html","admissions.html":"contact.html","safety.html":"research.html","shared-airspace.html":"deconfliction.html"}.items():
     open(os.path.join(ROOT,old),"w").write(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Moved | Fort Worth UAS Institute</title><meta http-equiv="refresh" content="0; url={new}"><link rel="canonical" href="https://fortworthuas.org/{new}"></head><body><p>This page has moved to <a href="{new}">{new}</a>.</p></body></html>\n')
 
-open(os.path.join(ROOT,"404.html"),"w").write('''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found | Fort Worth UAS Institute</title><link rel="icon" href="/assets/favicon.svg"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles.css"></head>
+open(os.path.join(ROOT,"404.html"),"w").write('''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found | Fort Worth UAS Institute</title><link rel="icon" href="/assets/favicon.svg"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles.css"></head>
 <body><section class="hero" style="padding:0"><div class="wrap"><img src="/assets/wordmark-reversed.svg" alt="Fort Worth UAS Institute" style="width:220px;margin-bottom:48px"><p class="kicker">Error 404</p><h1>Off <em>course.</em></h1><p class="lede">That page isn't on the chart. Head back to base.</p><div class="actions"><a class="btn" href="/">Return home</a></div></div><img class="sky" src="/assets/hero-skyline.svg" alt=""></section></body></html>
 ''')
 print("built", list(pages))
