@@ -1,4 +1,7 @@
-/* Fort Worth UAS Institute — site styles (professional, safety-forward) */
+/* Fort Worth UAS Institute — site styles */
+@font-face{font-family:"Inter";src:url(/assets/fonts/inter-var-latin.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow";src:url(/assets/fonts/barlow-latin-600-normal.woff2) format("woff2");font-weight:500 600;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow";src:url(/assets/fonts/barlow-latin-700-normal.woff2) format("woff2");font-weight:700 800;font-style:normal;font-display:swap}
 :root{--char:#1C1A19;--char-2:#26231F;--line-d:#3A342E;--lime:#EFE7DA;--paper:#F7F3EC;--brick:#B23A26;--brick-d:#922E1E;--brick-l:#D9604B;--mortar:#8C8279;--ink:#1C1A19;--muted:#5E574F;--line:#E2D9CA;
 --head:Bahnschrift,"DIN Alternate","Barlow","Inter",system-ui,sans-serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -143,3 +146,30 @@ footer a{display:block;color:#D9D0C2;text-decoration:none;margin:7px 0}footer a:
 .prose code{background:#fff;border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:.9em}
 .post-foot{max-width:720px;margin-top:48px}
 [hidden]{display:none!important}
+
+/* accessibility */
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--char);color:#fff;padding:10px 16px;border-radius:6px;text-decoration:none;font-weight:600}
+.skip:focus{top:12px;color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--brick);outline-offset:3px;border-radius:4px}
+.s-dark a:focus-visible,.hero a:focus-visible,footer a:focus-visible{outline-color:#F0A090}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+footer .fh{font-family:var(--sans);color:#fff;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;margin:6px 0 14px;font-weight:700}
+.legal a{display:inline;color:#D9D0C2;margin:0}
+/* status list */
+.status-list{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.status-list .card{display:flex;flex-direction:column;gap:6px}
+.pill{display:inline-block;align-self:flex-start;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:99px}
+.pill.live{background:#E3EFE4;color:#245C2C}.pill.soon{background:var(--paper);color:var(--muted);border:1px solid var(--line)}
+.sourcebar{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;color:#A79C8F;font-size:.86rem;margin-top:44px;padding-top:22px;border-top:1px solid var(--line-d)}
+.sourcebar b{color:#E6DCCD;font-weight:600}
+.founder-card{border-radius:10px;background:var(--char);color:var(--lime);padding:32px;display:flex;flex-direction:column;gap:18px;align-self:start}
+.founder-card .mono{width:84px;height:84px;border-radius:50%;background:var(--brick);color:#fff;display:grid;place-items:center;font-family:var(--head);font-weight:700;font-size:2rem;letter-spacing:.02em}
+.founder-card p{margin:0;color:#CFC6B8;font-size:.95rem}.founder-card b{color:#fff}
+.toc{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 8px}
+.toc a{font-size:.9rem;padding:6px 12px;border:1px solid var(--line);border-radius:99px;text-decoration:none;color:var(--char);background:#fff}
+.toc a:hover{border-color:var(--brick);color:var(--brick)}
+.policy{max-width:760px}.policy h2{font-size:1.6rem;margin-top:1.6em}.policy p,.policy li{color:var(--muted)}
+.res-group{margin-top:48px}.res-group:first-child{margin-top:0}.res-group h2{font-size:1.4rem;margin-bottom:16px}
+.form-note{color:#F6DCD5;font-size:.88rem;margin-top:10px!important}
+@media (max-width:1000px){.status-list{grid-template-columns:1fr}}
+.portrait-img{border-radius:10px;width:100%;height:auto}

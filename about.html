@@ -4,22 +4,34 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About | Fort Worth UAS Institute</title>
-<meta name="description" content="About Fort Worth UAS Institute and its founder and lead instructor, Jonathan Pallmann.">
+<meta name="description" content="About Fort Worth UAS Institute and its founder, Jonathan Pallmann.">
+<link rel="canonical" href="https://fortworthuas.org/about.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fort Worth UAS Institute">
 <meta property="og:title" content="About | Fort Worth UAS Institute">
-<meta property="og:description" content="About Fort Worth UAS Institute and its founder and lead instructor, Jonathan Pallmann.">
+<meta property="og:description" content="About Fort Worth UAS Institute and its founder, Jonathan Pallmann.">
+<meta property="og:url" content="https://fortworthuas.org/about.html">
+<meta property="og:image" content="https://fortworthuas.org/assets/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/atom+xml" title="Fort Worth UAS Institute Research Blog" href="/feed.xml">
 <meta name="theme-color" content="#1C1A19">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
+
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="masthead"><div class="wrap">
-  <a class="logo" href="/index.html" aria-label="Fort Worth UAS Institute home"><img src="/assets/wordmark-horizontal.svg" alt="Fort Worth UAS Institute"></a>
-  <button class="menu-toggle" aria-label="Menu" onclick="document.querySelector('.nav').classList.toggle('open')">Menu</button>
-  <nav class="nav"><a href="/research.html">Research</a><a href="/blog/">Blog</a><a href="/training.html">Education</a><a href="/about.html" class="on">About</a><a href="/resources.html">Resources</a><a href="/contact.html">Contact</a><a class="btn" href="/contact.html#updates">Get updates</a></nav>
+  <a class="logo" href="/index.html" aria-label="Fort Worth UAS Institute home"><img src="/assets/wordmark-horizontal.svg" alt="Fort Worth UAS Institute" width="300" height="56"></a>
+  <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" onclick="var n=document.getElementById('site-nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">Menu</button>
+  <nav class="nav" id="site-nav" aria-label="Main"><a href="/research.html">Research</a><a href="/blog/">Blog</a><a href="/training.html">Education</a><a href="/about.html" class="on" aria-current="page">About</a><a href="/resources.html">Resources</a><a href="/contact.html">Contact</a><a class="btn" href="/blog/">Read the research</a></nav>
 </div></header>
-<main>
+<main id="main">
 <section class="pagehead" style="padding:0"><div class="wrap">
   <p class="kicker">About</p><h1>About the Institute</h1><p class="lede">An independent organization in Fort Worth, Texas, focused on unmanned aircraft safety.</p>
 </div><img class="sky" src="/assets/hero-skyline.svg" alt=""></section>
@@ -30,7 +42,10 @@
 </div></section>
 
 <section class="s-white" id="instructor"><div class="wrap about">
-  <div class="portrait">Instructor photo<br>(assets/instructor.jpg)</div>
+  <div class="founder-card"><div class="mono" aria-hidden="true">JP</div>
+    <p><b>Jonathan Pallmann</b><br>Founder</p>
+    <p>Commercial Pilot (ASEL, AMEL, Instrument)<br>FAA Part 107 Remote Pilot<br>CFI candidate</p>
+    <p>UAS flight testing · Part 135 sUAS operations</p></div>
   <div><p class="kicker">Founder</p><h2>Jonathan Pallmann</h2>
   <p>Jonathan Pallmann is a commercial pilot and FAA-certificated remote pilot. Jonathan holds a Commercial Pilot certificate with airplane single-engine land, multi-engine land, and instrument ratings, holds a Part 107 Remote Pilot certificate, and is working toward a Certified Flight Instructor certificate.</p>
   <p>Beyond the Part 107 certificate, Jonathan brings hands-on experience in UAS flight testing and in Part 135 small UAS operations, having served as a Ground Supporting Crewmember, Remote Pilot, and Repairman.</p>
@@ -49,23 +64,20 @@
   <div><p>Fort Worth UAS Institute is privately run. It is not affiliated with the City of Fort Worth, any law-enforcement agency, any university, or the FAA. Instructor views are the instructor's own and do not represent any current or former employer.</p></div>
 </div></section>
 <section class="signup" id="updates"><div class="wrap">
-  <div><h2>Get updates</h2>
-  <p>We'll email you when we publish new research and when the first lessons are ready. No spam, and you can unsubscribe any time.</p></div>
-  <!-- TODO: point action at your email-list provider (Buttondown, MailerLite, Kit) and remove onsubmit -->
-  <form action="#" method="post" onsubmit="this.querySelector('button').textContent='Coming soon';return false;">
-    <label for="email" class="sr">Email</label><input id="email" type="email" name="email" placeholder="Your email address" required>
-    <button class="btn" type="submit">Sign up</button>
-  </form>
+  <div><h2>Follow the research</h2>
+  <p>New articles are published on the Research Blog. Follow along with the RSS feed in any reader. An email newsletter is coming soon.</p></div>
+  <!-- TODO (Jonathan): when an email-list provider is chosen (Buttondown, MailerLite, Kit), swap these buttons for its signup form. -->
+  <div class="actions" style="margin-top:0"><a class="btn" style="background:var(--char)" href="/blog/">Read the blog</a><a class="btn light" href="/feed.xml">RSS feed</a></div>
 </div></section>
 </main>
 <footer><div class="wrap">
   <div class="foot">
-    <div><img class="wm" src="/assets/wordmark-reversed.svg" alt="Fort Worth UAS Institute"><p>Unmanned aircraft safety education and research.<br>Fort Worth, Texas.</p></div>
-    <div><h4>Courses</h4><a href="/training.html#deconfliction">Deconfliction for Remote Pilots</a><a href="/training.html#recurrent">Remote Pilot Recurrent+</a><a href="/training.html#certification">Remote Pilot Certification Course</a></div>
-    <div><h4>Institute</h4><a href="/research.html">Research</a><a href="/blog/">Research Blog</a><a href="/deconfliction.html">Deconfliction</a><a href="/about.html">About</a><a href="/resources.html">Resources</a></div>
-    <div><h4>Contact</h4><a href="/contact.html">Contact &amp; FAQ</a><a href="/contact.html#updates">Get updates</a><a href="mailto:hello@fortworthuas.org">hello@fortworthuas.org</a></div>
+    <div><img class="wm" src="/assets/wordmark-reversed.svg" alt="Fort Worth UAS Institute" width="230" height="120"><p>Unmanned aircraft safety education and research.<br>Fort Worth, Texas.</p></div>
+    <div><h2 class="fh">Research</h2><a href="/research.html">Research areas</a><a href="/blog/">Research Blog</a><a href="/deconfliction.html">Deconfliction</a><a href="/feed.xml">RSS feed</a></div>
+    <div><h2 class="fh">Institute</h2><a href="/training.html">Education</a><a href="/about.html">About</a><a href="/resources.html">Resources</a><a href="/policies.html">Policies</a></div>
+    <div><h2 class="fh">Contact</h2><a href="/contact.html">Contact &amp; FAQ</a><a href="/contact.html#updates">Follow the research</a><a href="mailto:hello@fortworthuas.org">hello@fortworthuas.org</a></div>
   </div>
-  <div class="legal"><span>Fort Worth UAS Institute is an independent organization for unmanned aircraft safety education and research. It is not affiliated with the City of Fort Worth, any law-enforcement agency, any university, or the FAA. Instructor views are the instructor's own and do not represent any current or former employer. Course content is for training purposes; always consult current FAA regulations and guidance.</span><span>© <span class="yr">2026</span> Fort Worth UAS Institute</span></div>
+  <div class="legal"><span>Fort Worth UAS Institute is an independent organization for unmanned aircraft safety education and research. It is not affiliated with or endorsed by the FAA, the City of Fort Worth, any law-enforcement agency, or any university. Views are the author's own and do not represent any current or former employer. Content is for education only; always consult current FAA regulations and guidance. <a href="/policies.html">Policies</a></span><span>© <span class="yr">2026</span> Fort Worth UAS Institute</span></div>
 </div></footer>
 <script>document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear())</script>
 </body>

@@ -20,9 +20,12 @@ exclude:
   - tools
   - brand/source
   - _templates
+  - site.webmanifest.bak
 defaults:
   - scope: { path: "", type: posts }
-    values: { layout: post, nav: blog, author: Jonathan Pallmann }
+    values: { layout: post, nav: blog, author: Jonathan Pallmann, image: /assets/og-image.png }
+  - scope: { path: "blog" }
+    values: { image: /assets/og-image.png }
   - scope: { path: "institute.html" }
     values: { sitemap: false }
   - scope: { path: "academics.html" }
@@ -35,3 +38,6 @@ defaults:
     values: { sitemap: false }
   - scope: { path: "404.html" }
     values: { sitemap: false }
+logo: /assets/icon-512.png
+twitter:
+  card: summary_large_image

@@ -5,47 +5,70 @@ import os, re
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EMAIL="hello@fortworthuas.org"  # TODO: confirm once the mailbox exists
 
+SITE="https://fortworthuas.org"
 NAV=[("research.html","Research"),("blog/","Blog"),("training.html","Education"),("about.html","About"),("resources.html","Resources"),("contact.html","Contact")]
 
+ORG_JSONLD='<script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"Fort Worth UAS Institute","alternateName":"FWUI","url":"https://fortworthuas.org/","logo":"https://fortworthuas.org/assets/icon-512.png","description":"Independent organization focused on unmanned aircraft safety through education and research.","founder":{"@type":"Person","name":"Jonathan Pallmann"},"address":{"@type":"PostalAddress","addressLocality":"Fort Worth","addressRegion":"TX","addressCountry":"US"}}</script>'
+
+FONT_PRELOAD='<link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>'
+
 def layout(page,title,desc,body,jekyll=False):
-    nav="".join(f'<a href="{h}"{" class=\"on\"" if h==page else ""}>{t}</a>' for h,t in NAV)
-    html=f'''<!DOCTYPE html>
+    nav="".join(f'<a href="{h}"{" class=\"on\" aria-current=\"page\"" if h==page else ""}>{t}</a>' for h,t in NAV)
+    url=SITE+"/"+("" if page=="index.html" else page)
+    if jekyll:
+        meta="{% seo %}{% feed_meta %}"
+    else:
+        meta=f"""<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fort Worth UAS Institute">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}/assets/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/atom+xml" title="Fort Worth UAS Institute Research Blog" href="/feed.xml">"""
+    jsonld=ORG_JSONLD if page=="index.html" else ""
+    html=f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{"{% seo %}{% feed_meta %}" if jekyll else f'''<title>{title}</title>
-<meta name="description" content="{desc}">
-<meta property="og:title" content="{title}">
-<meta property="og:description" content="{desc}">'''}
+{meta}
 <meta name="theme-color" content="#1C1A19">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+{FONT_PRELOAD}
 <link rel="stylesheet" href="styles.css">
+{jsonld}
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="masthead"><div class="wrap">
-  <a class="logo" href="index.html" aria-label="Fort Worth UAS Institute home"><img src="assets/wordmark-horizontal.svg" alt="Fort Worth UAS Institute"></a>
-  <button class="menu-toggle" aria-label="Menu" onclick="document.querySelector('.nav').classList.toggle('open')">Menu</button>
-  <nav class="nav">{nav}<a class="btn" href="contact.html#updates">Get updates</a></nav>
+  <a class="logo" href="index.html" aria-label="Fort Worth UAS Institute home"><img src="assets/wordmark-horizontal.svg" alt="Fort Worth UAS Institute" width="300" height="56"></a>
+  <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" onclick="var n=document.getElementById('site-nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">Menu</button>
+  <nav class="nav" id="site-nav" aria-label="Main">{nav}<a class="btn" href="blog/">Read the research</a></nav>
 </div></header>
-<main>
+<main id="main">
 {body}
 </main>
 <footer><div class="wrap">
   <div class="foot">
-    <div><img class="wm" src="assets/wordmark-reversed.svg" alt="Fort Worth UAS Institute"><p>Unmanned aircraft safety education and research.<br>Fort Worth, Texas.</p></div>
-    <div><h4>Courses</h4><a href="training.html#deconfliction">Deconfliction for Remote Pilots</a><a href="training.html#recurrent">Remote Pilot Recurrent+</a><a href="training.html#certification">Remote Pilot Certification Course</a></div>
-    <div><h4>Institute</h4><a href="research.html">Research</a><a href="blog/">Research Blog</a><a href="deconfliction.html">Deconfliction</a><a href="about.html">About</a><a href="resources.html">Resources</a></div>
-    <div><h4>Contact</h4><a href="contact.html">Contact &amp; FAQ</a><a href="contact.html#updates">Get updates</a><a href="mailto:{EMAIL}">{EMAIL}</a></div>
+    <div><img class="wm" src="assets/wordmark-reversed.svg" alt="Fort Worth UAS Institute" width="230" height="120"><p>Unmanned aircraft safety education and research.<br>Fort Worth, Texas.</p></div>
+    <div><h2 class="fh">Research</h2><a href="research.html">Research areas</a><a href="blog/">Research Blog</a><a href="deconfliction.html">Deconfliction</a><a href="feed.xml">RSS feed</a></div>
+    <div><h2 class="fh">Institute</h2><a href="training.html">Education</a><a href="about.html">About</a><a href="resources.html">Resources</a><a href="policies.html">Policies</a></div>
+    <div><h2 class="fh">Contact</h2><a href="contact.html">Contact &amp; FAQ</a><a href="contact.html#updates">Follow the research</a><a href="mailto:{EMAIL}">{EMAIL}</a></div>
   </div>
-  <div class="legal"><span>Fort Worth UAS Institute is an independent organization for unmanned aircraft safety education and research. It is not affiliated with the City of Fort Worth, any law-enforcement agency, any university, or the FAA. Instructor views are the instructor's own and do not represent any current or former employer. Course content is for training purposes; always consult current FAA regulations and guidance.</span><span>© <span class="yr">2026</span> Fort Worth UAS Institute</span></div>
+  <div class="legal"><span>Fort Worth UAS Institute is an independent organization for unmanned aircraft safety education and research. It is not affiliated with or endorsed by the FAA, the City of Fort Worth, any law-enforcement agency, or any university. Views are the author's own and do not represent any current or former employer. Content is for education only; always consult current FAA regulations and guidance. <a href="policies.html">Policies</a></span><span>© <span class="yr">2026</span> Fort Worth UAS Institute</span></div>
 </div></footer>
 <script>document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear())</script>
 </body>
 </html>
-'''
+"""
     return re.sub(r'(href|src)="(?!https?:|mailto:|#|/|\{)', r'\1="/', html)
 
 def pagehead(kicker,title,lede):
@@ -54,13 +77,10 @@ def pagehead(kicker,title,lede):
 </div><img class="sky" src="assets/hero-skyline.svg" alt=""></section>'''
 
 SIGNUP='''<section class="signup" id="updates"><div class="wrap">
-  <div><h2>Get updates</h2>
-  <p>We'll email you when we publish new research and when the first lessons are ready. No spam, and you can unsubscribe any time.</p></div>
-  <!-- TODO: point action at your email-list provider (Buttondown, MailerLite, Kit) and remove onsubmit -->
-  <form action="#" method="post" onsubmit="this.querySelector('button').textContent='Coming soon';return false;">
-    <label for="email" class="sr">Email</label><input id="email" type="email" name="email" placeholder="Your email address" required>
-    <button class="btn" type="submit">Sign up</button>
-  </form>
+  <div><h2>Follow the research</h2>
+  <p>New articles are published on the Research Blog. Follow along with the RSS feed in any reader. An email newsletter is coming soon.</p></div>
+  <!-- TODO (Jonathan): when an email-list provider is chosen (Buttondown, MailerLite, Kit), swap these buttons for its signup form. -->
+  <div class="actions" style="margin-top:0"><a class="btn" style="background:var(--char)" href="blog/">Read the blog</a><a class="btn light" href="feed.xml">RSS feed</a></div>
 </div></section>'''
 
 COURSES='''<div class="three">
@@ -68,6 +88,15 @@ COURSES='''<div class="three">
   <a class="course" href="training.html#recurrent"><span class="tag">Late 2027</span><h3>Remote Pilot Recurrent+</h3><p>A refresher for certificated pilots: rule changes since your test, night operations, operations over people, waivers, and writing your own procedures.</p><div class="meta">For current Part 107 pilots · 6 lessons</div></a>
   <a class="course" href="training.html#certification"><span class="tag">Planned · 2028</span><h3>Remote Pilot Certification Course</h3><p>Preparation for the Part 107 knowledge test, organized by the FAA Airman Certification Standards.</p><div class="meta">For new remote pilots</div></a>
 </div>'''
+
+HAS_PHOTO=os.path.exists(os.path.join(ROOT,"assets","jonathan-pallmann.jpg"))  # drop a portrait here to replace the card
+def founder_visual():
+    if HAS_PHOTO:
+        return '<img class="portrait-img" src="assets/jonathan-pallmann.jpg" alt="Jonathan Pallmann" width="680" height="850" loading="lazy">'
+    return '''<div class="founder-card"><div class="mono" aria-hidden="true">JP</div>
+    <p><b>Jonathan Pallmann</b><br>Founder</p>
+    <p>Commercial Pilot (ASEL, AMEL, Instrument)<br>FAA Part 107 Remote Pilot<br>CFI candidate</p>
+    <p>UAS flight testing · Part 135 sUAS operations</p></div>'''
 
 pages={}
 
@@ -79,6 +108,7 @@ f'''<section class="hero" style="padding:0"><div class="wrap">
   <h1>Research and education for <em>safer drone operations.</em></h1>
   <p class="lede">Fort Worth UAS Institute is an independent organization focused on unmanned aircraft safety. We study how drone accidents and close calls happen, and turn what we learn into free articles and courses for remote pilots and operators.</p>
   <div class="actions"><a class="btn" href="research.html">Our research</a><a class="btn light" href="training.html">Education</a></div>
+  <div class="sourcebar"><span>Our research draws on public data from</span><b>FAA</b><b>NTSB</b><b>NASA ASRS</b><b>Federal Register</b></div>
 </div><img class="sky" src="assets/hero-skyline.svg" alt=""></section>
 
 <section><div class="wrap">
@@ -88,6 +118,15 @@ f'''<section class="hero" style="padding:0"><div class="wrap">
     <div><span class="pnum">01</span><h3>Research</h3><p>We review incident reports, accident investigations, FAA rules, and published studies to understand why drone operations go wrong and what prevents it. Findings are published as short, free articles.</p><a href="research.html">Focus areas →</a></div>
     <div><span class="pnum">02</span><h3>Experience</h3><p>The founder has worked in UAS flight testing and in Part 135 drone operations as a crewmember, remote pilot, and repairman. That field work shapes both the research questions and how the material is taught.</p><a href="about.html">About the founder →</a></div>
     <div><span class="pnum">03</span><h3>Education</h3><p>Free articles and briefings for anyone, plus online courses for remote pilots. Each lesson is a short video with a handout, a quiz, and its sources.</p><a href="training.html">Education →</a></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head-row"><div><p class="kicker">Where things stand</p><h2>Available now, and what's next</h2></div><p class="lede" style="font-size:1.08rem">The Institute is new. Here's an honest look at what you can use today and what's still being built.</p></div>
+  <div class="status-list">
+    <a class="card course" href="blog/"><span class="pill live">Live</span><h4>Research Blog</h4><p>Searchable articles on unmanned aircraft safety. The first posts are being written now.</p></a>
+    <a class="card course" href="resources.html"><span class="pill live">Available now</span><h4>Reference library</h4><p>Official FAA, NTSB, and NASA sources every remote pilot should know.</p></a>
+    <a class="card course" href="training.html"><span class="pill soon">In development · 2027</span><h4>Courses</h4><p>Online courses for remote pilots, starting with Deconfliction for Remote Pilots.</p></a>
   </div>
 </div></section>
 
@@ -105,7 +144,7 @@ f'''<section class="hero" style="padding:0"><div class="wrap">
 </div></section>
 
 <section><div class="wrap about">
-  <div class="portrait">Instructor photo<br>(assets/instructor.jpg)</div>
+  {founder_visual()}
   <div><p class="kicker">Founder</p><h2>Jonathan Pallmann</h2>
   <p class="lede" style="font-size:1.1rem">Commercial pilot, Part 107 remote pilot, and CFI candidate, with experience in UAS flight testing and Part 135 drone operations.</p>
   <p><a href="about.html">Read more →</a></p></div>
@@ -214,11 +253,11 @@ pagehead("Research area","Deconfliction: flying safely around other aircraft","D
   <p><a href="https://www.federalregister.gov/documents/2025/08/07/2025-14992/normalizing-unmanned-aircraft-systems-beyond-visual-line-of-sight-operations" target="_blank" rel="noopener" style="color:var(--brick-l)">Read the proposed rule in the Federal Register ↗</a></p></div>
 </div></section>
 
-<section><div class="wrap center"><h2>The first lesson is free.</h2><p class="lede">Lesson one of Deconfliction for Remote Pilots will be free to everyone on the updates list.</p><div class="actions" style="justify-content:center"><a class="btn" href="contact.html#updates">Get updates</a><a class="btn line" href="training.html#deconfliction">Course outline</a></div></div></section>
+<section><div class="wrap center"><h2>The first lesson is free.</h2><p class="lede">Lesson one of Deconfliction for Remote Pilots will be free to everyone.</p><div class="actions" style="justify-content:center"><a class="btn" href="blog/">Follow the research</a><a class="btn line" href="training.html#deconfliction">Course outline</a></div></div></section>
 ''')
 
 # ---------------- ABOUT ----------------
-pages["about.html"]=("About | Fort Worth UAS Institute","About Fort Worth UAS Institute and its founder and lead instructor, Jonathan Pallmann.",
+pages["about.html"]=("About | Fort Worth UAS Institute","About Fort Worth UAS Institute and its founder, Jonathan Pallmann.",
 pagehead("About","About the Institute","An independent organization in Fort Worth, Texas, focused on unmanned aircraft safety.")+'''
 <section><div class="wrap two">
   <div><p class="kicker">Why it exists</p><h2>Drone operations are growing faster than safety training.</h2></div>
@@ -227,7 +266,7 @@ pagehead("About","About the Institute","An independent organization in Fort Wort
 </div></section>
 
 <section class="s-white" id="instructor"><div class="wrap about">
-  <div class="portrait">Instructor photo<br>(assets/instructor.jpg)</div>
+  '''+founder_visual()+'''
   <div><p class="kicker">Founder</p><h2>Jonathan Pallmann</h2>
   <p>Jonathan Pallmann is a commercial pilot and FAA-certificated remote pilot. Jonathan holds a Commercial Pilot certificate with airplane single-engine land, multi-engine land, and instrument ratings, holds a Part 107 Remote Pilot certificate, and is working toward a Certified Flight Instructor certificate.</p>
   <p>Beyond the Part 107 certificate, Jonathan brings hands-on experience in UAS flight testing and in Part 135 small UAS operations, having served as a Ground Supporting Crewmember, Remote Pilot, and Repairman.</p>
@@ -248,20 +287,37 @@ pagehead("About","About the Institute","An independent organization in Fort Wort
 '''+SIGNUP)
 
 # ---------------- RESOURCES ----------------
-R=[("14 CFR Part 107","The small UAS rule, from the official eCFR.","https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107"),
-("FAA Drones (UAS)","The FAA's home page for drone pilots and operators.","https://www.faa.gov/uas"),
-("Certificated Remote Pilots","FAA guidance for Part 107 commercial operations.","https://www.faa.gov/uas/commercial_operators"),
-("Remote ID","FAA requirements and compliance options for Remote ID.","https://www.faa.gov/uas/getting_started/remote_id"),
-("B4UFLY & LAANC","Airspace awareness and authorization tools.","https://www.faa.gov/uas/getting_started/b4ufly"),
-("Airman Certification Standards","The standards the knowledge test is built from.","https://www.faa.gov/training_testing/testing/acs"),
-("Advisory Circulars","Search FAA ACs, including AC 107-2.","https://www.faa.gov/regulations_policies/advisory_circulars"),
-("FAASafety.gov","FAA Safety Team courses, including free recurrent training.","https://www.faasafety.gov"),
-("Aviation Weather Center","METARs, TAFs, and forecasts.","https://aviationweather.gov"),
-("NASA ASRS","Report safety issues confidentially, and learn from others' reports.","https://asrs.arc.nasa.gov"),
-("Part 108 Proposed Rule (2025)","The FAA's BVLOS proposal in the Federal Register.","https://www.federalregister.gov/documents/2025/08/07/2025-14992/normalizing-unmanned-aircraft-systems-beyond-visual-line-of-sight-operations")]
-res="".join(f'<a href="{u}" target="_blank" rel="noopener"><h4>{t} ↗</h4><p>{d}</p></a>' for t,d,u in R)
+RES=[
+("Rules and guidance",[
+ ("14 CFR Part 107","The small UAS rule, from the official eCFR.","https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107"),
+ ("14 CFR Part 89 (Remote ID)","The Remote ID rule, from the official eCFR.","https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-89"),
+ ("AC 107-2A","The FAA advisory circular that explains how to comply with Part 107 (PDF).","https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf"),
+ ("Advisory Circulars","Search all FAA advisory circulars.","https://www.faa.gov/regulations_policies/advisory_circulars"),
+ ("Aeronautical Information Manual","Chapter 11 covers unmanned aircraft.","https://www.faa.gov/air_traffic/publications/atpubs/aim_html/"),
+ ("Part 108 Proposed Rule (2025)","The FAA's BVLOS proposal in the Federal Register. Not yet final.","https://www.federalregister.gov/documents/2025/08/07/2025-14992/normalizing-unmanned-aircraft-systems-beyond-visual-line-of-sight-operations")]),
+("Before you fly",[
+ ("FAA DroneZone","Registration, Part 107 waivers, and accident reports.","https://faadronezone-access.faa.gov/"),
+ ("LAANC","Near-real-time airspace authorization in controlled airspace.","https://www.faa.gov/uas/getting_started/laanc"),
+ ("B4UFLY","Airspace awareness for recreational and Part 107 pilots.","https://www.faa.gov/uas/getting_started/b4ufly"),
+ ("NOTAM Search","The FAA's official NOTAM search.","https://notams.aim.faa.gov/notamSearch/"),
+ ("Temporary Flight Restrictions","Current TFRs on the FAA's graphic map.","https://tfr.faa.gov/"),
+ ("Aviation Weather Center","METARs, TAFs, and forecasts.","https://aviationweather.gov"),
+ ("Remote ID","FAA requirements and compliance options.","https://www.faa.gov/uas/getting_started/remote_id"),
+ ("Part 107 Waivers","How waivers work and what the FAA looks for.","https://www.faa.gov/uas/commercial_operators/part_107_waivers")]),
+("Safety reporting and data",[
+ ("Report a Part 107 accident","How to file a required accident report with the FAA (14 CFR 107.9).","https://www.faa.gov/faq/how-do-i-submit-accident-report-under-small-uas-rule-part-107-faa"),
+ ("NASA ASRS: file a report","Confidential, voluntary safety reporting.","https://asrs.arc.nasa.gov/report/electronic.html"),
+ ("NASA ASRS Database","Search de-identified safety reports, including drone reports.","https://asrs.arc.nasa.gov/search/database.html"),
+ ("NTSB CAROL","Search NTSB accident investigations.","https://carol.ntsb.gov/")]),
+("Training and testing",[
+ ("FAA UAS home","The FAA's main page for drone pilots and operators.","https://www.faa.gov/uas"),
+ ("Certificated Remote Pilots","FAA guidance for Part 107 operations.","https://www.faa.gov/uas/commercial_operators"),
+ ("Airman Certification Standards","The standards the knowledge test is built from.","https://www.faa.gov/training_testing/testing/acs"),
+ ("FAASafety.gov","FAA Safety Team courses, including free recurrent training.","https://www.faasafety.gov")]),
+]
+res="".join(f'<div class="res-group"><h2>{g}</h2><div class="res">'+"".join(f'<a href="{u}" target="_blank" rel="noopener"><h4>{t} <span aria-hidden="true">↗</span></h4><p>{d}</p></a>' for t,d,u in items)+'</div></div>' for g,items in RES)
 pages["resources.html"]=("Resources | Fort Worth UAS Institute","Official FAA and safety references used by Fort Worth UAS Institute.",
-pagehead("Resources","Reference library","Official sources we use in our lessons. All links go to government sites.")+f'''
+pagehead("Resources","Reference library","Official sources for remote pilots, grouped by what you need them for. Every link goes to a government site and was checked in December 2026.")+f'''
 <section><div class="wrap"><div class="res">{res}</div>
 <p style="margin-top:32px;color:var(--muted);font-size:.9rem">Links go to official government sources. Always check the current version of a regulation or advisory circular before relying on it.</p></div></section>
 '''+SIGNUP)
@@ -283,8 +339,41 @@ pagehead("Contact","Contact","Questions about the courses or training for a team
   <details><summary>Is this FAA-approved training?</summary><p>No. The Institute is an independent organization. Our courses add to, but do not replace, the FAA knowledge test and the FAA's free online recurrent training. A certificate of completion from the Institute is not an FAA certificate.</p></details>
   <details><summary>How much does it cost?</summary><p>Some lessons are free. Prices for full courses will be posted before the first course opens.</p></details>
   <details><summary>How are courses delivered?</summary><p>Online and self-paced. Each lesson is a short video with a handout and a quiz.</p></details>
-  <details><summary>When does training start?</summary><p>Deconfliction for Remote Pilots is planned for 2027, with Remote Pilot Recurrent+ later that year. Sign up for updates to hear when lessons are ready.</p></details>
+  <details><summary>When does training start?</summary><p>Deconfliction for Remote Pilots is planned for 2027, with Remote Pilot Recurrent+ later that year. Follow the Research Blog to hear when lessons are ready.</p></details>
 </div></section>''')
+
+
+# ---------------- POLICIES ----------------
+pages["policies.html"]=("Policies | Fort Worth UAS Institute","Editorial standards, corrections, independence, and privacy at Fort Worth UAS Institute.",
+pagehead("Policies","Policies","How we write, correct, and run the Institute.")+f'''
+<section><div class="wrap policy">
+  <nav class="toc" aria-label="On this page"><a href="#editorial">Editorial standards</a><a href="#corrections">Corrections</a><a href="#independence">Independence</a><a href="#not-advice">Not FAA guidance</a><a href="#privacy">Privacy</a></nav>
+
+  <h2 id="editorial">Editorial standards</h2>
+  <ul>
+    <li>Claims about rules, procedures, or events cite their source, and we use primary sources (14 CFR, FAA guidance, NTSB reports, NASA ASRS) wherever they exist.</li>
+    <li>When we describe a rule, we describe it as of the date of the article. Proposed rules are labeled as proposed.</li>
+    <li>Opinion and analysis are labeled as such and kept separate from the facts they're based on.</li>
+    <li>We use public information and general industry practice only. We don't publish any operator's internal or proprietary procedures.</li>
+    <li>Incident case studies use de-identified, public reports. We don't try to identify the people involved, and we don't assign blame.</li>
+  </ul>
+
+  <h2 id="corrections">Corrections</h2>
+  <p>If we get something wrong, we fix it and add a dated note at the end of the article saying what changed. To report an error, email <a href="mailto:{EMAIL}?subject=Correction">{EMAIL}</a> with the page and what you think is wrong.</p>
+
+  <h2 id="independence">Independence</h2>
+  <p>Fort Worth UAS Institute is privately run. It is not affiliated with or endorsed by the FAA, the City of Fort Worth, any law-enforcement agency, or any university. The founder works in the UAS industry. Articles and courses reflect the author's own views, not those of any current or former employer.</p>
+  <p>We don't currently accept sponsorships or paid content. If that changes, sponsored material will be clearly labeled.</p>
+
+  <h2 id="not-advice">Not FAA guidance or legal advice</h2>
+  <p>Our articles and courses are for education. They are not FAA-approved training, and they are not legal or regulatory advice. Always check current FAA regulations and guidance before you fly, and follow any instructions from air traffic control and your operator.</p>
+
+  <h2 id="privacy">Privacy</h2>
+  <p>This site doesn't use cookies, analytics, advertising, or tracking. Fonts and images are served from this site, not from third parties. The site is hosted on GitHub Pages, which may log visitor IP addresses for security purposes; see <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's privacy statement</a>. If you email us, we use your address only to reply.</p>
+
+  <p style="margin-top:40px;font-size:.9rem;color:var(--mortar)">Last updated December 6, 2026.</p>
+</div></section>
+''')
 
 for fn,(t,d,b) in pages.items():
     open(os.path.join(ROOT,fn),"w").write(layout(fn,t,d,b))
@@ -293,9 +382,10 @@ for fn,(t,d,b) in pages.items():
 for old,new in {"institute.html":"about.html","academics.html":"training.html","admissions.html":"contact.html","safety.html":"research.html","shared-airspace.html":"deconfliction.html"}.items():
     open(os.path.join(ROOT,old),"w").write(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Moved | Fort Worth UAS Institute</title><meta http-equiv="refresh" content="0; url={new}"><link rel="canonical" href="https://fortworthuas.org/{new}"></head><body><p>This page has moved to <a href="{new}">{new}</a>.</p></body></html>\n')
 
-open(os.path.join(ROOT,"404.html"),"w").write('''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found | Fort Worth UAS Institute</title><link rel="icon" href="/assets/favicon.svg"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles.css"></head>
-<body><section class="hero" style="padding:0"><div class="wrap"><img src="/assets/wordmark-reversed.svg" alt="Fort Worth UAS Institute" style="width:220px;margin-bottom:48px"><p class="kicker">Error 404</p><h1>Off <em>course.</em></h1><p class="lede">That page isn't on the chart. Head back to base.</p><div class="actions"><a class="btn" href="/">Return home</a></div></div><img class="sky" src="/assets/hero-skyline.svg" alt=""></section></body></html>
-''')
+open(os.path.join(ROOT,"404.html"),"w").write(layout("404.html","Page not found | Fort Worth UAS Institute","This page could not be found.",
+'''<section class="pagehead" style="padding:0"><div class="wrap"><p class="kicker">Error 404</p><h1>Page not found</h1>
+<p class="lede">That page isn't here. It may have moved when the site was reorganized.</p>
+<div class="actions"><a class="btn" href="index.html">Go to the home page</a><a class="btn light" href="blog/">Read the research</a></div></div><img class="sky" src="assets/hero-skyline.svg" alt=""></section>''').replace('<link rel="canonical" href="https://fortworthuas.org/404.html">','<meta name="robots" content="noindex">'))
 print("built", list(pages))
 
 # ---------------- BLOG (Jekyll) ----------------
@@ -356,7 +446,7 @@ description: Research articles on unmanned aircraft safety from Fort Worth UAS I
   {% endfor %}
   </div>
   {% else %}
-  <div class="empty card"><h4>No posts yet</h4><p>The first research articles are on the way. <a href="/contact.html#updates">Sign up for updates</a> to hear when they're published.</p></div>
+  <div class="empty card"><h4>No posts yet</h4><p>The first research articles are on the way. Follow the <a href="/feed.xml">RSS feed</a> to hear when they're published.</p></div>
   {% endif %}
   <p class="empty-search card" id="none" hidden>No posts match your search.</p>
   <p class="feed-link"><a href="/feed.xml">RSS feed</a></p>
