@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact & FAQ | Fort Worth UAS Institute</title>
+<meta name="description" content="Contact Fort Worth UAS Institute, get course updates, and read frequently asked questions.">
+<meta property="og:title" content="Contact & FAQ | Fort Worth UAS Institute">
+<meta property="og:description" content="Contact Fort Worth UAS Institute, get course updates, and read frequently asked questions.">
+<meta name="theme-color" content="#1C1A19">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="masthead"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="Fort Worth UAS Institute home"><img src="assets/wordmark-primary.svg" alt="Fort Worth UAS Institute"></a>
+  <button class="menu-toggle" aria-label="Menu" onclick="document.querySelector('.nav').classList.toggle('open')">Menu</button>
+  <nav class="nav"><a href="training.html">Training</a><a href="safety.html">Safety</a><a href="shared-airspace.html">Shared Airspace</a><a href="about.html">About</a><a href="resources.html">Resources</a><a href="contact.html" class="on">Contact</a><a class="btn" href="contact.html#updates">Get updates</a></nav>
+</div></header>
+<main>
+<section class="pagehead" style="padding:0"><div class="wrap">
+  <p class="kicker">Contact</p><h1>Get in touch</h1><p class="lede">Questions about training, team courses, or the Shared Airspace Series? We'd like to hear from you.</p>
+</div><img class="sky" src="assets/hero-skyline.svg" alt=""></section>
+<section><div class="wrap two">
+  <div><p class="kicker">Email</p><h2>Contact the Institute</h2>
+  <p>For course questions, team training, or speaking requests, email <a href="mailto:hello@fortworthuas.org">hello@fortworthuas.org</a>.</p>
+  <p style="color:var(--muted)">Based in Fort Worth, Texas. Courses are delivered online.</p></div>
+  <div class="card"><h4>Interested in training your team?</h4><p>Training for operator teams and in-person sessions in the Fort Worth area are planned after launch. <a href="mailto:hello@fortworthuas.org?subject=Team%20training">Email us</a> to register interest.</p></div>
+</div></section>
+<section class="signup" id="updates"><div class="wrap">
+  <div><h2>Be first to train with us.</h2>
+  <p>Get the free first lesson, <em>Sharing the Sky with Delivery Drones</em>, plus a pre-flight deconfliction checklist and early pricing when the Shared Airspace Series opens in 2027.</p></div>
+  <!-- TODO: point action at your email-list provider (Buttondown, MailerLite, Kit) and remove onsubmit -->
+  <form action="#" method="post" onsubmit="this.querySelector('button').textContent='Coming soon';return false;">
+    <label for="email" class="sr">Email</label><input id="email" type="email" name="email" placeholder="Your email address" required>
+    <button class="btn" type="submit">Notify me</button>
+  </form>
+</div></section>
+<section id="faq" class="s-white"><div class="wrap" style="max-width:860px">
+  <p class="kicker">FAQ</p><h2>Frequently asked questions</h2>
+  <details><summary>Who are the courses for?</summary><p>Our first courses are for current Part 107 remote pilots who want to fly to a professional standard. The full Remote Pilot Ground School for new pilots is planned for 2028.</p></details>
+  <details><summary>Is this FAA-approved training?</summary><p>No. The Institute is an independent ground school. Our courses supplement, but do not replace, the FAA knowledge test and the FAA's free online recurrent training. A certificate of completion from the Institute is not an FAA certificate.</p></details>
+  <details><summary>How much does it cost?</summary><p>Introductory lessons are free. Pricing for full courses will be announced before the Shared Airspace Series opens, and people on the updates list get early pricing.</p></details>
+  <details><summary>How are courses delivered?</summary><p>Online and self-paced. Lessons are short videos that combine motion graphics, flight footage, and field walkthroughs, each with a study handout and a quiz.</p></details>
+  <details><summary>When does training start?</summary><p>The Shared Airspace Series is planned for 2027, with Remote Pilot Recurrent+ later in 2027. Join the updates list to get the free first lesson as soon as it's ready.</p></details>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <div class="foot">
+    <div><img class="wm" src="assets/wordmark-reversed.svg" alt="Fort Worth UAS Institute"><p>Safety-first training for remote pilots.<br>Fort Worth, Texas.</p></div>
+    <div><h4>Training</h4><a href="training.html#shared-airspace-series">Shared Airspace Series</a><a href="training.html#recurrent">Remote Pilot Recurrent+</a><a href="training.html#ground-school">Remote Pilot Ground School</a></div>
+    <div><h4>Institute</h4><a href="safety.html">Safety Standards</a><a href="shared-airspace.html">Shared Airspace</a><a href="about.html">About</a><a href="resources.html">Resources</a></div>
+    <div><h4>Contact</h4><a href="contact.html">Contact &amp; FAQ</a><a href="contact.html#updates">Get updates</a><a href="mailto:hello@fortworthuas.org">hello@fortworthuas.org</a></div>
+  </div>
+  <div class="legal"><span>Fort Worth UAS Institute is an independent drone pilot ground school. It is not affiliated with the City of Fort Worth, any law-enforcement agency, any university, or the FAA. Instructor views are the instructor's own and do not represent any current or former employer. Course content is for training purposes; always consult current FAA regulations and guidance.</span><span>© <span class="yr">2026</span> Fort Worth UAS Institute</span></div>
+</div></footer>
+<script>document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear())</script>
+</body>
+</html>
