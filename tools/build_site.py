@@ -5,7 +5,7 @@ import os
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EMAIL="hello@fortworthuas.org"  # TODO: confirm once the mailbox exists
 
-NAV=[("research.html","Research"),("training.html","Education"),("deconfliction.html","Deconfliction"),("about.html","About"),("resources.html","Resources"),("contact.html","Contact")]
+NAV=[("research.html","Research"),("training.html","Education"),("about.html","About"),("resources.html","Resources"),("contact.html","Contact")]
 
 def layout(page,title,desc,body):
     nav="".join(f'<a href="{h}"{" class=\"on\"" if h==page else ""}>{t}</a>' for h,t in NAV)
@@ -35,12 +35,12 @@ def layout(page,title,desc,body):
 </main>
 <footer><div class="wrap">
   <div class="foot">
-    <div><img class="wm" src="assets/wordmark-reversed.svg" alt="Fort Worth UAS Institute"><p>UAS education and research.<br>Fort Worth, Texas.</p></div>
+    <div><img class="wm" src="assets/wordmark-reversed.svg" alt="Fort Worth UAS Institute"><p>Unmanned aircraft safety education and research.<br>Fort Worth, Texas.</p></div>
     <div><h4>Courses</h4><a href="training.html#deconfliction">Deconfliction for Remote Pilots</a><a href="training.html#recurrent">Remote Pilot Recurrent+</a><a href="training.html#certification">Remote Pilot Certification Course</a></div>
     <div><h4>Institute</h4><a href="research.html">Research</a><a href="research.html#focus">Focus areas</a><a href="deconfliction.html">Deconfliction</a><a href="about.html">About</a><a href="resources.html">Resources</a></div>
     <div><h4>Contact</h4><a href="contact.html">Contact &amp; FAQ</a><a href="contact.html#updates">Get updates</a><a href="mailto:{EMAIL}">{EMAIL}</a></div>
   </div>
-  <div class="legal"><span>Fort Worth UAS Institute is an independent UAS education and research organization. It is not affiliated with the City of Fort Worth, any law-enforcement agency, any university, or the FAA. Instructor views are the instructor's own and do not represent any current or former employer. Course content is for training purposes; always consult current FAA regulations and guidance.</span><span>© <span class="yr">2026</span> Fort Worth UAS Institute</span></div>
+  <div class="legal"><span>Fort Worth UAS Institute is an independent organization for unmanned aircraft safety education and research. It is not affiliated with the City of Fort Worth, any law-enforcement agency, any university, or the FAA. Instructor views are the instructor's own and do not represent any current or former employer. Course content is for training purposes; always consult current FAA regulations and guidance.</span><span>© <span class="yr">2026</span> Fort Worth UAS Institute</span></div>
 </div></footer>
 <script>document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear())</script>
 </body>
@@ -71,12 +71,12 @@ COURSES='''<div class="three">
 pages={}
 
 # ---------------- HOME ----------------
-pages["index.html"]=("Fort Worth UAS Institute | UAS Education & Research",
-"Fort Worth UAS Institute is an independent UAS education and research organization in Fort Worth, Texas.",
+pages["index.html"]=("Fort Worth UAS Institute | UAS Safety Education & Research",
+"Fort Worth UAS Institute is an independent organization in Fort Worth, Texas, focused on unmanned aircraft safety through research and education.",
 f'''<section class="hero" style="padding:0"><div class="wrap">
-  <p class="kicker">UAS Education &amp; Research · Fort Worth, Texas</p>
-  <h1>Studying how drones <em>share the sky.</em></h1>
-  <p class="lede">Fort Worth UAS Institute is an independent organization for UAS education and research. We study how small drones operate alongside other aircraft at low altitude, and turn what we learn into free articles and courses for remote pilots.</p>
+  <p class="kicker">UAS Safety Education &amp; Research · Fort Worth, Texas</p>
+  <h1>Research and education for <em>safer drone operations.</em></h1>
+  <p class="lede">Fort Worth UAS Institute is an independent organization focused on unmanned aircraft safety. We study how drone accidents and close calls happen, and turn what we learn into free articles and courses for remote pilots and operators.</p>
   <div class="actions"><a class="btn" href="research.html">Our research</a><a class="btn light" href="training.html">Education</a></div>
 </div><img class="sky" src="assets/hero-skyline.svg" alt=""></section>
 
@@ -84,23 +84,23 @@ f'''<section class="hero" style="padding:0"><div class="wrap">
   <p class="kicker">How the Institute works</p>
   <h2 style="max-width:18em;margin-bottom:48px">Research, experience, and education</h2>
   <div class="pillars">
-    <div><span class="pnum">01</span><h3>Research</h3><p>We review FAA rules, incident reports, and published studies on low-altitude operations, with a focus on deconfliction between drones and other aircraft. Findings are published as short, free articles.</p><a href="research.html">Focus areas →</a></div>
-    <div><span class="pnum">02</span><h3>Experience</h3><p>The instructor has worked in UAS flight testing and in Part 135 drone operations as a crewmember, remote pilot, and repairman. That field work shapes both the research questions and how the material is taught.</p><a href="about.html">About the founder →</a></div>
+    <div><span class="pnum">01</span><h3>Research</h3><p>We review incident reports, accident investigations, FAA rules, and published studies to understand why drone operations go wrong and what prevents it. Findings are published as short, free articles.</p><a href="research.html">Focus areas →</a></div>
+    <div><span class="pnum">02</span><h3>Experience</h3><p>The founder has worked in UAS flight testing and in Part 135 drone operations as a crewmember, remote pilot, and repairman. That field work shapes both the research questions and how the material is taught.</p><a href="about.html">About the founder →</a></div>
     <div><span class="pnum">03</span><h3>Education</h3><p>Free articles and briefings for anyone, plus online courses for remote pilots. Each lesson is a short video with a handout, a quiz, and its sources.</p><a href="training.html">Education →</a></div>
   </div>
 </div></section>
 
 <section class="s-white"><div class="wrap">
-  <div class="head-row"><div><p class="kicker">Education</p><h2>Courses in development</h2></div><p class="lede" style="font-size:1.08rem">Courses are one part of what we do. The first is for pilots who already hold a Part 107 certificate.</p></div>
+  <div class="head-row"><div><p class="kicker">Education</p><h2>Courses in development</h2></div><p class="lede" style="font-size:1.08rem">Courses are one part of what we do. The first covers deconfliction, one of our research areas, for pilots who already hold a Part 107 certificate.</p></div>
   {COURSES}
   <p style="margin-top:28px"><a href="training.html">Full course outlines →</a></p>
 </div></section>
 
 <section class="s-dark"><div class="wrap two">
-  <div><p class="kicker" style="color:var(--brick-l)">Why deconfliction</p><h2>Low-altitude airspace is getting busier.</h2></div>
-  <div><p>Delivery drones now fly regular routes in parts of North Texas. Helicopters, ag aircraft, and light aircraft still operate low. The FAA has proposed a rule, Part 108, that would make beyond-visual-line-of-sight flights more common.</p>
-  <p>The Part 107 test covers right-of-way rules but spends little time on how to actually find and avoid other traffic. That gap is where our research starts, and it's what our first course covers.</p>
-  <p><a href="deconfliction.html" style="color:var(--brick-l)">More on deconfliction →</a></p></div>
+  <div><p class="kicker" style="color:var(--brick-l)">Why safety</p><h2>Drone operations are getting more complex.</h2></div>
+  <div><p>Drones now fly at night, over people, beyond visual line of sight, and on daily delivery routes. More flights and more complex operations mean more ways for things to go wrong: loss of control, equipment failures, poor decisions under pressure, and conflicts with other aircraft.</p>
+  <p>The Part 107 knowledge test checks that a pilot knows the rules. Safe operations also depend on procedures, maintenance, judgment, and crew coordination. That is what we study and teach.</p>
+  <p><a href="research.html" style="color:var(--brick-l)">Our research areas →</a></p></div>
 </div></section>
 
 <section><div class="wrap about">
@@ -142,14 +142,16 @@ pagehead("Education","Education","Free articles based on our research, and onlin
 
 # ---------------- RESEARCH ----------------
 pages["research.html"]=("Research | Fort Worth UAS Institute","Research focus areas at Fort Worth UAS Institute: drone and manned aircraft encounters, mixed low-altitude operations, and rules in progress.",
-pagehead("Research","Research","We study how small drones operate alongside other aircraft at low altitude, and publish what we find in plain language.")+'''
+pagehead("Research","Research","We study how unmanned aircraft accidents and close calls happen, and publish what we find in plain language.")+'''
 <section id="focus"><div class="wrap">
-  <div class="head-row"><div><p class="kicker">Focus areas</p><h2>What we're studying</h2></div><p class="lede" style="font-size:1.08rem">Our work starts with public data: FAA rules and rulemaking, NASA ASRS reports, and NTSB investigations. We publish findings as short, free articles.</p></div>
-  <div class="two" style="gap:24px">
-    <div class="card"><h4>Drone and manned aircraft encounters</h4><p>What reported encounters between small drones and other aircraft have in common: altitude, location, phase of flight, and what each pilot knew beforehand.</p></div>
-    <div class="card"><h4>Mixed low-altitude operations</h4><p>How Part 107 flights, Part 135 drone delivery, and BVLOS operations use the same airspace, and what tools like Remote ID, LAANC, and UTM do and don't solve.</p></div>
-    <div class="card"><h4>Rules in progress</h4><p>Tracking Part 108 and other rule changes, and explaining what they mean for working remote pilots.</p></div>
-    <div class="card"><h4>Practices for small operators</h4><p>Checklists, procedures, and safety management that work for a one- or two-person operation.</p></div>
+  <div class="head-row"><div><p class="kicker">Focus areas</p><h2>What we're studying</h2></div><p class="lede" style="font-size:1.08rem">Our work starts with public data: NASA ASRS reports, NTSB investigations, FAA rules and rulemaking, and published studies. We publish findings as short, free articles.</p></div>
+  <div class="three">
+    <div class="card"><h4>Accidents and close calls</h4><p>Patterns in reported drone accidents and incidents: what happened, in what phase of flight, and what could have been caught earlier.</p></div>
+    <div class="card"><h4>Human factors</h4><p>Decision-making, fatigue, task saturation, and pressure to complete the job, and how they show up in small UAS operations.</p></div>
+    <div class="card"><h4>Equipment and maintenance</h4><p>Batteries, firmware updates, lost link, and fly-aways, and the inspection and maintenance habits that prevent them.</p></div>
+    <div class="card"><h4>Deconfliction</h4><p>How drones avoid conflicts with helicopters, light aircraft, drone delivery, and BVLOS operations. <a href="deconfliction.html">More on deconfliction →</a></p></div>
+    <div class="card"><h4>Safety practices for small operators</h4><p>Checklists, procedures, and safety management that work for a one- or two-person operation.</p></div>
+    <div class="card"><h4>Rules in progress</h4><p>Tracking Part 108 and other rule changes, and what they mean for safety in day-to-day operations.</p></div>
   </div>
 </div></section>
 
@@ -181,7 +183,7 @@ pagehead("Research","Research","We study how small drones operate alongside othe
 
 # ---------------- DECONFLICTION ----------------
 pages["deconfliction.html"]=("Deconfliction | Fort Worth UAS Institute","What deconfliction means for a Part 107 remote pilot, and how to do it.",
-pagehead("Deconfliction","Flying safely around other aircraft","Deconfliction is everything a pilot does to avoid conflict with other aircraft: before the flight, during it, and after.")+'''
+pagehead("Research area","Deconfliction: flying safely around other aircraft","Deconfliction is everything a pilot does to avoid conflict with other aircraft: before the flight, during it, and after.")+'''
 <section><div class="wrap">
   <div class="head-row"><div><p class="kicker">Who else is flying</p><h2>Traffic you may meet below 400 feet</h2></div><p class="lede" style="font-size:1.08rem">The Part 107 test teaches that you must give way to other aircraft. In practice, that means knowing who they are and where to look.</p></div>
   <div class="four">
@@ -214,11 +216,11 @@ pagehead("Deconfliction","Flying safely around other aircraft","Deconfliction is
 
 # ---------------- ABOUT ----------------
 pages["about.html"]=("About | Fort Worth UAS Institute","About Fort Worth UAS Institute and its founder and lead instructor, Jonathan Pallmann.",
-pagehead("About","About the Institute","An independent UAS education and research organization in Fort Worth, Texas.")+'''
+pagehead("About","About the Institute","An independent organization in Fort Worth, Texas, focused on unmanned aircraft safety.")+'''
 <section><div class="wrap two">
-  <div><p class="kicker">Why it exists</p><h2>Low-altitude airspace is changing faster than training is.</h2></div>
-  <div><p>The Part 107 knowledge test checks that a pilot knows the rules. It doesn't teach much about planning a real job, working with a crew, or spotting a helicopter in time.</p>
-  <p>Fort Worth UAS Institute was started to study those problems and share what we learn, through published research, free articles, and courses, drawing on the founder's own experience in drone operations.</p></div>
+  <div><p class="kicker">Why it exists</p><h2>Drone operations are growing faster than safety training.</h2></div>
+  <div><p>The Part 107 knowledge test checks that a pilot knows the rules. It doesn't teach much about maintaining equipment, managing risk on a real job, working with a crew, or spotting a helicopter in time.</p>
+  <p>Fort Worth UAS Institute was started to improve unmanned aircraft safety by studying those problems and sharing what we learn, through published research, free articles, and courses, drawing on the founder's own experience in drone operations.</p></div>
 </div></section>
 
 <section class="s-white" id="instructor"><div class="wrap about">
