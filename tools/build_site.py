@@ -90,9 +90,11 @@ COURSES='''<div class="three">
 </div>'''
 
 HAS_PHOTO=os.path.exists(os.path.join(ROOT,"assets","jonathan-pallmann.jpg"))  # drop a portrait here to replace the card
-def founder_visual():
+def founder_visual(short=False):
     if HAS_PHOTO:
         return '<img class="portrait-img" src="assets/jonathan-pallmann.jpg" alt="Jonathan Pallmann" width="680" height="850" loading="lazy">'
+    if short:
+        return '<div class="founder-card"><div class="mono" aria-hidden="true">JP</div><p><b>Jonathan Pallmann</b><br>Founder<br>Fort Worth, Texas</p></div>'
     return '''<div class="founder-card"><div class="mono" aria-hidden="true">JP</div>
     <p><b>Jonathan Pallmann</b><br>Founder</p>
     <p>Commercial Pilot (ASEL, AMEL, Instrument)<br>FAA Part 107 Remote Pilot<br>CFI candidate</p>
@@ -152,74 +154,126 @@ f'''<section class="hero" style="padding:0"><div class="wrap">
 {SIGNUP}''')
 
 # ---------------- EDUCATION ----------------
-pages["training.html"]=("Education | Fort Worth UAS Institute","Education from Fort Worth UAS Institute: free articles and online courses for remote pilots.",
-pagehead("Education","Education","Free articles based on our research, and online courses for remote pilots who want to go further.")+f'''
-<section><div class="wrap">{COURSES}</div></section>
+def cite(label,url): return f'<a href="{url}" target="_blank" rel="noopener">{label}</a>'
+E=lambda s: f"https://www.ecfr.gov/current/title-14/section-{s}"
+AIM11="https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap11_section_8.html"
+COURSE_ROWS=[
+ ("deconfliction","hot","Planned for 2027","Deconfliction for Remote Pilots","For current Part 107 pilots<br>6 lessons · online",
+  "Who else flies at low altitude, how to find out before you launch, how to spot traffic in flight, and what to do when you see it. It also covers how drone delivery and BVLOS operations work and what the proposed Part 108 rule would change. The Part 108 lesson will be revised once the final rule is published.",
+  ["Identify the kinds of manned and unmanned traffic likely near a given site","Build a preflight deconfliction check using NOTAMs, TFRs, and LAANC","Brief a visual observer on scan duties and a yield plan","Explain what Part 108 would change, and what it wouldn't"],
+  [("§ 107.37",E("107.37")),("§ 107.41",E("107.41")),("§ 107.43",E("107.43")),("§ 107.49",E("107.49")),("Part 89",'https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-89'),("Part 108 NPRM","https://www.federalregister.gov/documents/2025/08/07/2025-14992/normalizing-unmanned-aircraft-systems-beyond-visual-line-of-sight-operations")],
+  ["Who Else Is Flying Down Here","Helicopters, Ag Aircraft &amp; General Aviation","How Drone Delivery Operations Work","Preflight Deconfliction: NOTAMs, Remote ID &amp; UTM","Part 108 and BVLOS","Safety Management for Small Operators"],[0]),
+ ("recurrent","","Late 2027","Remote Pilot Recurrent+","For current Part 107 pilots<br>6 lessons · online",
+  "The FAA's free online recurrent training keeps your certificate current. This course is for pilots who want more depth on the operations that come up in real work.",
+  ["Plan a night operation that meets the lighting and training requirements","Determine which operations-over-people category applies to a flight","Prepare a waiver application the FAA can evaluate","Write a usable SOP and checklist for your own operation"],
+  [("§ 107.29",E("107.29")),("Subpart D",'https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-D'),("§ 107.200",E("107.200")),("§ 107.65",E("107.65")),("AC 107-2A","https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf")],
+  ["What's Changed Since Your 107 Test","Night Operations","Operations Over People","Waivers &amp; LAANC in Practice","Writing Your Own SOPs &amp; Checklists","Airmanship &amp; Human Factors"],[0]),
+ ("certification","","Planned · 2028","Remote Pilot Certification Course","For new remote pilots<br>online",
+  "Preparation for the Part 107 knowledge test, organized by the areas of the Remote Pilot Airman Certification Standards, with the same attention to safety as our other courses.",
+  ["Cover every knowledge area in the Remote Pilot ACS","Read sectional charts and identify airspace requirements","Interpret METARs and TAFs for a planned flight"],
+  [("Remote Pilot ACS","https://www.faa.gov/training_testing/testing/acs"),("§ 107.73",E("107.73")),("Part 107",'https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107')],
+  ["Regulations","Airspace Classification &amp; Requirements","Weather &amp; Micrometeorology","Loading &amp; Performance","Operations &amp; Emergency Procedures","Aeronautical Decision-Making &amp; Physiology"],[]),
+]
+def course_row(cid,hot,tag,title,side,desc,outs,cites,lessons,free):
+    ls="".join(f'<li{" class=\"free\"" if i in free else ""}>{l}</li>' for i,l in enumerate(lessons))
+    return (f'<div class="course-row" id="{cid}"><div class="side"><span class="tag {hot}">{tag}</span><h3>{title}</h3><p>{side}</p></div>'
+            f'<div><p>{desc}</p><p class="qlabel">You\'ll be able to</p><ul class="outcomes">'+"".join(f"<li>{o}</li>" for o in outs)+'</ul>'
+            f'<p class="qlabel">Lessons</p><ol class="lessons" style="margin-top:8px">{ls}</ol>'
+            f'<p class="builton"><span>Built on</span> '+" · ".join(cite(a,b) for a,b in cites)+'</p></div></div>')
+rows="".join(course_row(*r) for r in COURSE_ROWS)
+
+pages["training.html"]=("Education | Fort Worth UAS Institute","Education from Fort Worth UAS Institute: free research articles now, and online courses for remote pilots in development.",
+pagehead("Education","Education","Free articles based on our research, and online courses for remote pilots who want to go further than the minimum.")+f'''
+<section><div class="wrap">
+  <div class="two" style="gap:24px">
+    <a class="card course" href="blog/"><span class="pill live">Live</span><h3 style="margin-top:12px">Free articles</h3><p>Research write-ups, case studies from public safety reports, and explainers on rule changes. Free to read, no account needed. The first posts are being written now.</p></a>
+    <a class="card course" href="#deconfliction"><span class="pill soon">In development</span><h3 style="margin-top:12px">Online courses</h3><p>Self-paced video courses for remote pilots. The first, Deconfliction for Remote Pilots, is planned for 2027. Some lessons will be free.</p></a>
+  </div>
+</div></section>
 <section class="s-white"><div class="wrap">
-  <div class="course-row" id="deconfliction"><div class="side"><span class="tag hot">Planned for 2027</span><h3>Deconfliction for Remote Pilots</h3><p>For current Part 107 pilots<br>6 lessons · online</p></div>
-  <div><p>Who else flies at low altitude, how to find out before you launch, how to spot traffic in flight, and what to do when you see it. It also covers how drone delivery and BVLOS operations work and what the proposed Part 108 rule would change. The Part 108 lesson will be revised once the final rule is published.</p>
-  <ol class="lessons"><li class="free">Who Else Is Flying Down Here</li><li>Helicopters, Ag Aircraft &amp; General Aviation</li><li>How Drone Delivery Operations Work</li><li>Preflight Deconfliction: NOTAMs, Remote ID &amp; UTM</li><li>Part 108 and BVLOS</li><li>Safety Management for Small Operators</li></ol></div></div>
-
-  <div class="course-row" id="recurrent"><div class="side"><span class="tag">Late 2027</span><h3>Remote Pilot Recurrent+</h3><p>For current Part 107 pilots<br>6 lessons · online</p></div>
-  <div><p>The FAA's free online recurrent training keeps your certificate current. This course is for pilots who want more depth on the operations that come up in real work.</p>
-  <ol class="lessons"><li class="free">What's Changed Since Your 107 Test</li><li>Night Operations</li><li>Operations Over People</li><li>Waivers &amp; LAANC in Practice</li><li>Writing Your Own SOPs &amp; Checklists</li><li>Airmanship &amp; Human Factors</li></ol></div></div>
-
-  <div class="course-row" id="certification"><div class="side"><span class="tag">Planned · 2028</span><h3>Remote Pilot Certification Course</h3><p>For new remote pilots<br>online</p></div>
-  <div><p>Preparation for the Part 107 knowledge test, organized by the areas of the Remote Pilot Airman Certification Standards.</p>
-  <ol class="lessons"><li>Regulations</li><li>Airspace Classification &amp; Requirements</li><li>Weather &amp; Micrometeorology</li><li>Loading &amp; Performance</li><li>Operations &amp; Emergency Procedures</li><li>Aeronautical Decision-Making &amp; Physiology</li></ol></div></div>
+  <p class="kicker">Courses</p><h2>Course outlines</h2>
+  {rows}
 </div></section>
 
 <section><div class="wrap">
   <p class="kicker">Lesson format</p><h2 style="margin-bottom:40px">What each lesson includes</h2>
   <div class="steps">
-    <div><h4>Video</h4><p>Usually under 20 minutes, with diagrams, flight footage, and field walkthroughs.</p></div>
+    <div><h4>Video</h4><p>Short lessons with diagrams, flight footage, and field walkthroughs.</p></div>
     <div><h4>Handout</h4><p>The key points on paper, with every source listed.</p></div>
     <div><h4>Quiz</h4><p>A few questions to check your understanding.</p></div>
     <div><h4>Take-away</h4><p>A checklist or exercise to use on your next flight.</p></div>
   </div>
 </div></section>
+
+<section class="s-white"><div class="wrap two">
+  <div><p class="kicker">FAA requirements</p><h2>How this fits with what the FAA requires</h2></div>
+  <div><p>To keep flying under Part 107, a remote pilot must have passed the knowledge test or completed FAA recurrent training within the previous 24 calendar months ({cite("14 CFR 107.65",E("107.65"))}). The FAA's recurrent training is free on {cite("FAASafety.gov","https://www.faasafety.gov")}.</p>
+  <p>Our courses go beyond that minimum. They are not FAA-approved training and don't replace the knowledge test or the FAA's recurrent training.</p></div>
+</div></section>
 '''+SIGNUP)
 
 # ---------------- RESEARCH ----------------
-pages["research.html"]=("Research | Fort Worth UAS Institute","Research focus areas at Fort Worth UAS Institute: drone and manned aircraft encounters, mixed low-altitude operations, and rules in progress.",
-pagehead("Research","Research","We study how unmanned aircraft accidents and close calls happen, and publish what we find in plain language.")+'''
+def ecfr(sec): return f"https://www.ecfr.gov/current/title-14/section-{sec}"
+BASELINE=[
+ ("107.15","Condition for safe operation","Check the aircraft before every flight, and stop flying if you know or have reason to know it is no longer safe to operate."),
+ ("107.49","Preflight assessment and briefing","Before flight, assess weather, airspace and flight restrictions, people and property, and ground hazards. Brief everyone involved on conditions, emergency and contingency procedures, roles, and hazards. Confirm control links, enough power, and secure payloads."),
+ ("107.37","Right of way","Yield to all aircraft, and don't pass over, under, or ahead of them unless well clear. Never fly close enough to create a collision hazard."),
+ ("107.51","Operating limits","No higher than 400 feet above ground level (or 400 feet above a structure, if within 400 feet of it), no faster than 87 knots (100 mph), at least 3 statute miles of flight visibility, and at least 500 feet below and 2,000 feet horizontally from clouds."),
+ ("107.9","Safety event reporting","Report to the FAA within 10 calendar days if a flight causes serious injury or loss of consciousness, or more than $500 of damage to property other than the drone."),
+ ("107.65","Knowledge recency","To act as remote pilot in command, you must have passed the knowledge test or completed FAA recurrent training within the previous 24 calendar months."),
+]
+baseline="".join(f'<tr><th scope="row"><a href="{ecfr(s)}" target="_blank" rel="noopener">§ {s}</a></th><td><b>{t}</b><br>{d}</td></tr>' for s,t,d in BASELINE)
+
+AREAS=[
+ ("Accidents and close calls","What reported drone accidents and incidents have in common.",["Which phases of flight show up most in reports: launch, transit, or recovery?","How often was a warning sign present before the event?"]),
+ ("Human factors","Decisions, workload, and pressure in small UAS operations.",["How does pressure to finish a job show up in pilot reports?","Where does a one-person crew run out of attention?"]),
+ ("Equipment and maintenance","Batteries, firmware, lost link, and fly-aways.",["Which equipment failures were detectable during preflight?","How do operators handle firmware updates before revenue flights?"]),
+ ("Deconfliction","Drones and other aircraft at low altitude.",["Where and at what altitude do reported drone and manned aircraft encounters happen?","What could each pilot have known before the flight?"]),
+ ("Small-operator safety practices","Checklists, procedures, and safety management at small scale.",["Which parts of a formal safety management system work for a one- or two-person operation?","What do good small-operator SOPs have in common?"]),
+ ("Rules in progress","Part 108 and other changes.",["What would the proposed Part 108 change for Part 107 pilots sharing the same airspace?","Which rule changes since 2021 do pilots most often miss?"]),
+]
+areas="".join(f'<div class="card area"><h3>{t}</h3><p>{d}</p><p class="qlabel">Questions we\'re asking</p><ul>'+"".join(f"<li>{q}</li>" for q in qs)+'</ul></div>' for t,d,qs in AREAS)
+
+pages["research.html"]=("Research | Fort Worth UAS Institute","How Fort Worth UAS Institute studies unmanned aircraft safety: focus areas, research questions, methods, and sources.",
+pagehead("Research","Research","We study how unmanned aircraft accidents and close calls happen, and publish what we find in plain language, with sources.")+f'''
 <section id="focus"><div class="wrap">
-  <div class="head-row"><div><p class="kicker">Focus areas</p><h2>What we're studying</h2></div><p class="lede" style="font-size:1.08rem">Our work starts with public data: NASA ASRS reports, NTSB investigations, FAA rules and rulemaking, and published studies. We publish findings as short, free articles.</p></div>
-  <div class="three">
-    <div class="card"><h4>Accidents and close calls</h4><p>Patterns in reported drone accidents and incidents: what happened, in what phase of flight, and what could have been caught earlier.</p></div>
-    <div class="card"><h4>Human factors</h4><p>Decision-making, fatigue, task saturation, and pressure to complete the job, and how they show up in small UAS operations.</p></div>
-    <div class="card"><h4>Equipment and maintenance</h4><p>Batteries, firmware updates, lost link, and fly-aways, and the inspection and maintenance habits that prevent them.</p></div>
-    <div class="card"><h4>Deconfliction</h4><p>How drones avoid conflicts with helicopters, light aircraft, drone delivery, and BVLOS operations. <a href="deconfliction.html">More on deconfliction →</a></p></div>
-    <div class="card"><h4>Safety practices for small operators</h4><p>Checklists, procedures, and safety management that work for a one- or two-person operation.</p></div>
-    <div class="card"><h4>Rules in progress</h4><p>Tracking Part 108 and other rule changes, and what they mean for safety in day-to-day operations.</p></div>
-  </div>
+  <div class="head-row"><div><p class="kicker">Focus areas</p><h2>What we're studying</h2></div><p class="lede" style="font-size:1.08rem">Six areas, each with open questions. Findings are published as free articles on the <a href="blog/">Research Blog</a>.</p></div>
+  <div class="three areas">{areas}</div>
 </div></section>
 
-<section class="s-white"><div class="wrap center"><h2>Read the research</h2><p class="lede">Findings are published on the Research Blog, and every post is searchable.</p><div class="actions" style="justify-content:center"><a class="btn" href="blog/">Go to the blog</a></div></div></section>
+<section class="s-white" id="method"><div class="wrap">
+  <div class="head-row"><div><p class="kicker">Method</p><h2>How we review a safety report</h2></div><p class="lede" style="font-size:1.08rem">Most of our work starts with public reports. Each review follows the same steps, so readers can see how we got from the report to the conclusion.</p></div>
+  <div class="steps">
+    <div><h4>Find</h4><p>Search the <a href="https://asrs.arc.nasa.gov/search/database.html" target="_blank" rel="noopener">NASA ASRS database</a> and <a href="https://carol.ntsb.gov/" target="_blank" rel="noopener">NTSB CAROL</a> for reports involving small UAS.</p></div>
+    <div><h4>Code</h4><p>Record the phase of flight, airspace, conditions, equipment, crew size, and contributing factors in a consistent way.</p></div>
+    <div><h4>Compare</h4><p>Check each event against the rules and FAA guidance that applied, and against what the pilot could have known in advance.</p></div>
+    <div><h4>Publish</h4><p>Write up what we found, with every source linked and the limits of the data stated plainly.</p></div>
+  </div>
+  <div class="notice" style="margin-top:36px"><b>A note on the data.</b> ASRS reports are voluntary and self-reported, so they show what can go wrong, not how often it happens. We don't use them to estimate rates, and we say so when we write about them.</div>
+</div></section>
 
-<section><div class="wrap two">
-  <div><p class="kicker">Sources</p><h2>What we work from</h2><p>Every article and lesson cites where its claims come from. Our main sources are:</p></div>
+<section id="baseline"><div class="wrap">
+  <div class="head-row"><div><p class="kicker">The baseline</p><h2>What Part 107 already requires</h2></div><p class="lede" style="font-size:1.08rem">Most safety rules for remote pilots are short and easy to miss. These are the ones our research comes back to most. Summaries are ours; follow the links for the official text.</p></div>
+  <table class="regs"><tbody>{baseline}</tbody></table>
+  <p class="src-note">Source: 14 CFR Part 107, Electronic Code of Federal Regulations, current as of December 3, 2026. Summaries are simplified; the regulation text governs.</p>
+</div></section>
+
+<section class="s-white"><div class="wrap two">
+  <div><p class="kicker">Sources</p><h2>What we work from</h2><p>Every article and lesson cites where its claims come from. Our main sources are below, and the <a href="resources.html">Resources</a> page links to all of them.</p></div>
   <ul class="checks">
-    <li>14 CFR Part 107, and Part 91 where it applies</li>
-    <li>FAA advisory circulars, especially AC 107-2</li>
-    <li>The Remote Pilot Airman Certification Standards</li>
-    <li>The Aeronautical Information Manual</li>
-    <li>FAA rulemaking, including the 2025 Part 108 proposal</li>
+    <li><a href="https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107" target="_blank" rel="noopener">14 CFR Part 107</a> and <a href="https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-89" target="_blank" rel="noopener">Part 89</a> (Remote ID)</li>
+    <li><a href="https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_107-2A.pdf" target="_blank" rel="noopener">AC 107-2A</a> and other FAA advisory circulars</li>
+    <li>The Remote Pilot <a href="https://www.faa.gov/training_testing/testing/acs" target="_blank" rel="noopener">Airman Certification Standards</a></li>
+    <li>The <a href="https://www.faa.gov/air_traffic/publications/atpubs/aim_html/" target="_blank" rel="noopener">Aeronautical Information Manual</a>, Chapter 11</li>
+    <li>FAA rulemaking, including the <a href="https://www.federalregister.gov/documents/2025/08/07/2025-14992/normalizing-unmanned-aircraft-systems-beyond-visual-line-of-sight-operations" target="_blank" rel="noopener">2025 Part 108 proposal</a></li>
     <li>NASA ASRS reports and NTSB investigations</li>
   </ul>
 </div></section>
 
-<section class="s-white"><div class="wrap two">
-  <div><p class="kicker">Incident reports</p><h2>Learning from what's already happened</h2></div>
-  <div><p>Pilots file reports with NASA's Aviation Safety Reporting System when something goes wrong or almost does. Many involve drones, and many involve two aircraft that didn't know the other was there.</p>
-  <p>We review these reports for patterns and use them as case studies. Each one covers what happened, what the pilot could have known in advance, and what would have helped. Reports are de-identified, and we don't assign blame.</p></div>
-</div></section>
-
 <section><div class="wrap two">
   <div><p class="kicker">Keeping material current</p><h2>When rules change</h2></div>
-  <div><p>Drone regulations change often. When a rule, advisory circular, or testing standard changes, we update the affected articles and lessons and note the change and its date.</p>
-  <p>We only teach from public information and general industry practice. We don't use any operator's internal or proprietary procedures.</p>
-  <div class="notice" style="margin-top:24px">Our courses are not FAA-approved training and do not replace the FAA knowledge test, the FAA's recurrent training, or your own review of current regulations.</div></div>
+  <div><p>When a rule, advisory circular, or testing standard changes, we update the affected articles and lessons and add a dated note saying what changed. See our <a href="policies.html#corrections">corrections policy</a>.</p>
+  <p>We use public information and general industry practice only, never any operator's internal or proprietary procedures.</p></div>
 </div></section>
 '''+SIGNUP)
 
@@ -227,6 +281,7 @@ pagehead("Research","Research","We study how unmanned aircraft accidents and clo
 pages["deconfliction.html"]=("Deconfliction | Fort Worth UAS Institute","What deconfliction means for a Part 107 remote pilot, and how to do it.",
 pagehead("Research area","Deconfliction: flying safely around other aircraft","Deconfliction is everything a pilot does to avoid conflict with other aircraft: before the flight, during it, and after.")+'''
 <section><div class="wrap">
+  <blockquote class="regquote">"Each small unmanned aircraft must yield the right of way to all aircraft, airborne vehicles, and launch and reentry vehicles."<cite><a href="https://www.ecfr.gov/current/title-14/section-107.37" target="_blank" rel="noopener">14 CFR 107.37(a)</a></cite></blockquote>
   <div class="head-row"><div><p class="kicker">Who else is flying</p><h2>Traffic you may meet below 400 feet</h2></div><p class="lede" style="font-size:1.08rem">The Part 107 test teaches that you must give way to other aircraft. In practice, that means knowing who they are and where to look.</p></div>
   <div class="four">
     <div class="card"><h4>Helicopters</h4><p>Air ambulance, news, law enforcement, and utility helicopters often fly low and land off-airport with little warning.</p></div>
@@ -239,8 +294,8 @@ pagehead("Research area","Deconfliction: flying safely around other aircraft","D
 <section class="s-white"><div class="wrap">
   <p class="kicker">In practice</p><h2 style="margin-bottom:40px">What deconfliction looks like</h2>
   <div class="steps">
-    <div><h4>Before the flight</h4><p>Check NOTAMs, TFRs, and LAANC. Look for nearby airports, heliports, and known drone operations.</p></div>
-    <div><h4>On site</h4><p>Brief your visual observer. Agree on who scans where and what you'll do if traffic appears.</p></div>
+    <div><h4>Before the flight</h4><p>Check NOTAMs, TFRs, and LAANC, and look for nearby airports, heliports, and known drone operations. Part 107 requires a preflight look at local airspace and flight restrictions (<a href="https://www.ecfr.gov/current/title-14/section-107.49" target="_blank" rel="noopener">§ 107.49</a>).</p></div>
+    <div><h4>On site</h4><p>Brief your crew and visual observer: who scans where, and what you'll do if traffic appears. Part 107 requires that briefing too (§ 107.49(b)).</p></div>
     <div><h4>In flight</h4><p>Keep a regular scan, listen for engines and rotors, and descend and hold early if something approaches.</p></div>
     <div><h4>After</h4><p>If you had a close call, file a NASA ASRS report and update your procedures.</p></div>
   </div>
@@ -266,9 +321,9 @@ pagehead("About","About the Institute","An independent organization in Fort Wort
 </div></section>
 
 <section class="s-white" id="instructor"><div class="wrap about">
-  '''+founder_visual()+'''
+  '''+founder_visual(short=True)+'''
   <div><p class="kicker">Founder</p><h2>Jonathan Pallmann</h2>
-  <p>Jonathan Pallmann is a commercial pilot and FAA-certificated remote pilot. Jonathan holds a Commercial Pilot certificate with airplane single-engine land, multi-engine land, and instrument ratings, holds a Part 107 Remote Pilot certificate, and is working toward a Certified Flight Instructor certificate.</p>
+  <p>Jonathan Pallmann is a commercial pilot and FAA-certificated remote pilot, holding a Commercial Pilot certificate with airplane single-engine land, multi-engine land, and instrument ratings and a Part 107 Remote Pilot certificate. Jonathan is working toward a Certified Flight Instructor certificate.</p>
   <p>Beyond the Part 107 certificate, Jonathan brings hands-on experience in UAS flight testing and in Part 135 small UAS operations, having served as a Ground Supporting Crewmember, Remote Pilot, and Repairman.</p>
   <p>Jonathan started the Institute to share what that work has taught: how operations really run, where the risks are, and how other aircraft fit in. Jonathan is also a photographer, videographer, and flight simulation enthusiast, and produces the Institute's video lessons.</p>
   <ul class="creds" style="margin-top:28px">
@@ -281,8 +336,8 @@ pagehead("About","About the Institute","An independent organization in Fort Wort
 </div></section>
 
 <section class="s-dark"><div class="wrap two">
-  <div><p class="kicker" style="color:var(--brick-l)">Independence</p><h2>An independent school</h2></div>
-  <div><p>Fort Worth UAS Institute is privately run. It is not affiliated with the City of Fort Worth, any law-enforcement agency, any university, or the FAA. Instructor views are the instructor's own and do not represent any current or former employer.</p></div>
+  <div><p class="kicker" style="color:var(--brick-l)">Independence</p><h2>An independent organization</h2></div>
+  <div><p>Fort Worth UAS Institute is privately run. It is not affiliated with the City of Fort Worth, any law-enforcement agency, any university, or the FAA. Views expressed are the author's own and do not represent any current or former employer.</p></div>
 </div></section>
 '''+SIGNUP)
 
@@ -305,7 +360,7 @@ RES=[
  ("Remote ID","FAA requirements and compliance options.","https://www.faa.gov/uas/getting_started/remote_id"),
  ("Part 107 Waivers","How waivers work and what the FAA looks for.","https://www.faa.gov/uas/commercial_operators/part_107_waivers")]),
 ("Safety reporting and data",[
- ("Report a Part 107 accident","How to file a required accident report with the FAA (14 CFR 107.9).","https://www.faa.gov/faq/how-do-i-submit-accident-report-under-small-uas-rule-part-107-faa"),
+ ("Report a safety event","Required within 10 days for serious injury or more than $500 in property damage (14 CFR 107.9). Here's how to file.","https://www.faa.gov/faq/how-do-i-submit-accident-report-under-small-uas-rule-part-107-faa"),
  ("NASA ASRS: file a report","Confidential, voluntary safety reporting.","https://asrs.arc.nasa.gov/report/electronic.html"),
  ("NASA ASRS Database","Search de-identified safety reports, including drone reports.","https://asrs.arc.nasa.gov/search/database.html"),
  ("NTSB CAROL","Search NTSB accident investigations.","https://carol.ntsb.gov/")]),
@@ -325,17 +380,20 @@ pagehead("Resources","Reference library","Official sources for remote pilots, gr
 
 # ---------------- CONTACT ----------------
 pages["contact.html"]=("Contact & FAQ | Fort Worth UAS Institute","Contact Fort Worth UAS Institute, get course updates, and read frequently asked questions.",
-pagehead("Contact","Contact","Questions about the courses or training for a team? Send an email.")+f'''
+pagehead("Contact","Contact","Questions about our research, a correction, a topic suggestion, or training for a team? Send an email.")+f'''
 <section><div class="wrap two">
   <div><p class="kicker">Email</p><h2>Get in touch</h2>
-  <p>Email <a href="mailto:{EMAIL}">{EMAIL}</a> with questions about courses, team training, or speaking requests.</p>
+  <p>Email <a href="mailto:{EMAIL}">{EMAIL}</a> about research, articles, courses, team training, or speaking requests.</p>
   <p style="color:var(--muted)">Based in Fort Worth, Texas. Courses are online.</p></div>
-  <div class="card"><h4>Team training</h4><p>Training for operator teams and in-person sessions around Fort Worth are planned after the first course launches. <a href="mailto:{EMAIL}?subject=Team%20training">Email us</a> if you're interested.</p></div>
+  <div style="display:grid;gap:16px"><div class="card"><h4>Found an error?</h4><p>Tell us the page and what you think is wrong, and we'll check it and post a dated correction. <a href="mailto:{EMAIL}?subject=Correction">Report an error</a> · <a href="policies.html#corrections">Corrections policy</a></p></div>
+  <div class="card"><h4>Team training</h4><p>Training for operator teams and in-person sessions around Fort Worth are planned after the first course launches. <a href="mailto:{EMAIL}?subject=Team%20training">Email us</a> if you're interested.</p></div></div>
 </div></section>
 '''+SIGNUP+f'''
 <section id="faq" class="s-white"><div class="wrap" style="max-width:860px">
   <p class="kicker">FAQ</p><h2>Frequently asked questions</h2>
   <details><summary>Who are the courses for?</summary><p>The first courses are for pilots who already hold a Part 107 certificate. A course for new pilots preparing for the knowledge test is planned for 2028.</p></details>
+  <details><summary>Is the Institute affiliated with the FAA?</summary><p>No. Fort Worth UAS Institute is independent and isn't affiliated with or endorsed by the FAA or any other government agency. We cite FAA, NTSB, and NASA sources because they're the primary sources.</p></details>
+  <details><summary>Can I suggest a research topic?</summary><p>Yes. Email us with the question you'd like answered. Topics that come up in real operations are the ones we most want to look at.</p></details>
   <details><summary>Is this FAA-approved training?</summary><p>No. The Institute is an independent organization. Our courses add to, but do not replace, the FAA knowledge test and the FAA's free online recurrent training. A certificate of completion from the Institute is not an FAA certificate.</p></details>
   <details><summary>How much does it cost?</summary><p>Some lessons are free. Prices for full courses will be posted before the first course opens.</p></details>
   <details><summary>How are courses delivered?</summary><p>Online and self-paced. Each lesson is a short video with a handout and a quiz.</p></details>
@@ -371,7 +429,7 @@ pagehead("Policies","Policies","How we write, correct, and run the Institute.")+
   <h2 id="privacy">Privacy</h2>
   <p>This site doesn't use cookies, analytics, advertising, or tracking. Fonts and images are served from this site, not from third parties. The site is hosted on GitHub Pages, which may log visitor IP addresses for security purposes; see <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's privacy statement</a>. If you email us, we use your address only to reply.</p>
 
-  <p style="margin-top:40px;font-size:.9rem;color:var(--mortar)">Last updated December 6, 2026.</p>
+  <p style="margin-top:40px;font-size:.9rem;color:var(--muted)">Last updated December 6, 2026.</p>
 </div></section>
 ''')
 
