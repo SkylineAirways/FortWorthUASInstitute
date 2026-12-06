@@ -97,7 +97,7 @@ f'''<section class="hero" style="padding:0"><div class="wrap">
     <div class="card">{I_SHIELD}<h4>Aviation-grade</h4><p>Drones taught as aviation, with the checklists, discipline, and decision-making of manned flight.</p></div>
     <div class="card">{I_DOC}<h4>Always cited</h4><p>Every lesson traces to current FAA sources. When a rule changes, the lesson is revised and the change is logged.</p></div>
     <div class="card">{I_RADAR}<h4>Shared airspace</h4><p>Our core subject: deconfliction with Part 135 delivery, Part 108 BVLOS, and manned traffic.</p></div>
-    <div class="card">{I_FIELD}<h4>Taught from the field</h4><p>Instruction from a commercial pilot who works in drone delivery operations every week.</p></div>
+    <div class="card">{I_FIELD}<h4>Taught from the field</h4><p>Instruction from a commercial pilot with UAS flight test and Part 135 drone delivery experience.</p></div>
   </div>
 </div></section>
 
@@ -116,7 +116,7 @@ f'''<section class="hero" style="padding:0"><div class="wrap">
 <section><div class="wrap about">
   <div class="portrait">Instructor photo<br>(assets/instructor.jpg)</div>
   <div><p class="kicker">Founder &amp; Lead Instructor</p><h2>Jonathan Pallmann</h2>
-  <p class="lede" style="font-size:1.1rem">Commercial pilot and Part 107 remote pilot who works in drone delivery operations.</p>
+  <p class="lede" style="font-size:1.1rem">Commercial pilot and Part 107 remote pilot with UAS flight test and Part 135 drone delivery experience.</p>
   <p>Jonathan founded the Institute to give remote pilots the training culture manned aviation already takes for granted: checklists, sound decisions, and a clear picture of who else is flying.</p>
   <p><a href="about.html">About the instructor →</a></p></div>
 </div></section>
@@ -233,14 +233,14 @@ pagehead("About","An independent ground school, built from the field","Fort Wort
   <div class="portrait">Instructor photo<br>(assets/instructor.jpg)</div>
   <div><p class="kicker">Founder &amp; Lead Instructor</p><h2>Jonathan Pallmann</h2>
   <p>Jonathan Pallmann is a commercial pilot and FAA-certificated remote pilot who works where manned and unmanned aviation meet. Jonathan holds a Commercial Pilot certificate with airplane single-engine land, multi-engine land, and instrument ratings, holds a Part 107 Remote Pilot certificate, and is working toward a Certified Flight Instructor certificate.</p>
-  <p>Day to day, Jonathan is a Field Test Operator at Flytrex, a drone delivery company, and the Administrative Manager at Airplanes &amp; Attitude Flight School. That mix of flight school operations and drone delivery field work shows, every week, how quickly the low-altitude sky is changing, and how little most drone training prepares pilots for it.</p>
+  <p>Beyond the Part 107 certificate, Jonathan brings hands-on experience in UAS flight testing and in Part 135 small UAS operations, having served as a Ground Supporting Crewmember, Remote Pilot, and Repairman. That work shows how quickly the low-altitude sky is changing, and how little most drone training prepares pilots for it.</p>
   <p>Jonathan founded Fort Worth UAS Institute to close that gap: to bring the checklists, discipline, and decision-making of manned flight training to remote pilots. A flight simulation enthusiast, photographer, and videographer, Jonathan also produces the Institute's video lessons.</p>
   <ul class="creds" style="margin-top:28px">
     <li>Commercial Pilot <span>Airplane SEL, MEL, Instrument</span></li>
     <li>Remote Pilot <span>FAA Part 107</span></li>
     <li>Certified Flight Instructor <span>In progress</span></li>
-    <li>Field Test Operator <span>Flytrex (drone delivery)</span></li>
-    <li>Administrative Manager <span>Airplanes &amp; Attitude Flight School</span></li>
+    <li>UAS Flight Testing <span>Field experience</span></li>
+    <li>Part 135 sUAS Operations <span>Ground Supporting Crewmember, Remote Pilot, Repairman</span></li>
   </ul></div>
 </div></section>
 
