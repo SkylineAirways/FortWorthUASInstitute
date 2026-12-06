@@ -79,8 +79,7 @@ def pagehead(kicker,title,lede):
 </div><img class="sky" src="assets/hero-skyline.svg" alt=""></section>'''
 
 SIGNUP='''<section class="signup" id="updates"><div class="wrap">
-  <div><h2>Research updates</h2>
-  <p>New articles are published on the Research Blog and in the RSS feed. An email newsletter is planned.</p></div>
+  <div><h2 style="margin:0">Research updates</h2></div>
   <!-- TODO (Jonathan): when an email-list provider is chosen (Buttondown, MailerLite, Kit), swap these buttons for its signup form. -->
   <div class="actions" style="margin-top:0"><a class="btn" style="background:var(--char)" href="blog/">Research Blog</a><a class="btn light" href="feed.xml">RSS feed</a></div>
 </div></section>'''
@@ -124,7 +123,7 @@ f'''<section class="hero" style="padding:0"><div class="wrap hero-grid">
   <p class="kicker">The Institute</p>
   <h2 style="max-width:18em;margin-bottom:48px">Programs</h2>
   <div class="pillars">
-    <div><span class="pnum">01</span><h3>Research</h3><p>Review of NASA ASRS reports, NTSB investigations, and FAA rules to identify the causes of unmanned aircraft accidents and incidents. Findings are published on the Research Blog.</p><a href="research.html">Research areas →</a></div>
+    <div><span class="pnum">01</span><h3>Research</h3><p>Review of NASA ASRS reports, NTSB investigations, and FAA rules to identify the causes of unmanned aircraft accidents and incidents.</p><a href="research.html">Research areas →</a></div>
     <div><span class="pnum">02</span><h3>Field experience</h3><p>Program content draws on the founder's work in UAS flight testing and Part 135 small UAS operations.</p><a href="about.html">About →</a></div>
     <div><span class="pnum">03</span><h3>Education</h3><p>Research articles are free. Online courses for Part 107 remote pilots are in development.</p><a href="training.html">Education →</a></div>
   </div>
@@ -181,17 +180,8 @@ f'''<section class="hero" style="padding:0"><div class="wrap hero-grid">
   </figure>
 </div></section>
 
-<section><div class="wrap">
-  <div class="head-row"><div><p class="kicker">Status</p><h2>Current programs</h2></div><p class="lede" style="font-size:1.08rem">The Institute launched in 2026.</p></div>
-  <div class="status-list">
-    <a class="card course" href="blog/"><span class="pill live">Live</span><h4>Research Blog</h4><p>Research articles on unmanned aircraft safety. First articles in preparation.</p></a>
-    <a class="card course" href="resources.html"><span class="pill live">Available now</span><h4>Reference library</h4><p>Official FAA, NTSB, and NASA references for remote pilots.</p></a>
-    <a class="card course" href="training.html"><span class="pill soon">In development · 2027</span><h4>Courses</h4><p>Online courses for Part 107 remote pilots, beginning with Deconfliction for Remote Pilots.</p></a>
-  </div>
-</div></section>
-
 <section class="s-white"><div class="wrap">
-  <div class="head-row"><div><p class="kicker">Education</p><h2>Courses</h2></div><p class="lede" style="font-size:1.08rem">Planned for 2027 and 2028. The first course is for current Part 107 remote pilots.</p></div>
+  <div class="head-row"><div><p class="kicker">Education</p><h2>Courses</h2></div></div>
   {COURSES}
   <p style="margin-top:28px"><a href="training.html">Full course outlines →</a></p>
 </div></section>
@@ -199,7 +189,7 @@ f'''<section class="hero" style="padding:0"><div class="wrap hero-grid">
 <section class="s-dark"><div class="wrap two">
   <div><p class="kicker" style="color:var(--brick-l)">Background</p><h2>Unmanned aircraft operations are expanding.</h2></div>
   <div><p>Small unmanned aircraft now operate at night, over people, beyond visual line of sight, and on scheduled delivery routes.</p>
-  <p>The Part 107 knowledge test covers the regulations. Safe operations also depend on procedures, maintenance, judgment, and crew coordination. These are the subjects of the Institute's research.</p>
+  <p>The Part 107 knowledge test covers the regulations. Safe operations also depend on procedures, maintenance, judgment, and crew coordination.</p>
   <p><a href="research.html" style="color:var(--brick-l)">Research areas →</a></p></div>
 </div></section>
 
@@ -244,7 +234,7 @@ pages["training.html"]=("Education | Fort Worth UAS Institute","Education from F
 pagehead("Education","Education","Research articles are free. Online courses for remote pilots are in development.")+f'''
 <section><div class="wrap">
   <div class="two" style="gap:24px">
-    <a class="card course" href="blog/"><span class="pill live">Live</span><h3 style="margin-top:12px">Free articles</h3><p>Research summaries, case reviews of public safety reports, and rule-change explainers. No account required. First articles in preparation.</p></a>
+    <a class="card course" href="blog/"><span class="pill live">Live</span><h3 style="margin-top:12px">Free articles</h3><p>Research summaries, case reviews of public safety reports, and rule-change explainers.</p></a>
     <a class="card course" href="#deconfliction"><span class="pill soon">In development</span><h3 style="margin-top:12px">Online courses</h3><p>Self-paced video courses for Part 107 remote pilots. The first is planned for 2027. Selected lessons will be free.</p></a>
   </div>
 </div></section>
@@ -296,12 +286,12 @@ areas="".join(f'<div class="card area" id="{slug(t)}"><h3>{t}</h3><p>{d}</p><p c
 pages["research.html"]=("Research | Fort Worth UAS Institute","How Fort Worth UAS Institute studies unmanned aircraft safety: focus areas, research questions, methods, and sources.",
 pagehead("Research","Research","The Institute studies the causes of unmanned aircraft accidents and incidents and publishes its findings with sources.")+f'''
 <section id="focus"><div class="wrap">
-  <div class="head-row"><div><p class="kicker">Focus</p><h2>Research areas</h2></div><p class="lede" style="font-size:1.08rem">Findings are published on the <a href="blog/">Research Blog</a>.</p></div>
+  <div class="head-row"><div><p class="kicker">Focus</p><h2>Research areas</h2></div></div>
   <div class="three areas">{areas}</div>
 </div></section>
 
 <section class="s-white" id="method"><div class="wrap">
-  <div class="head-row"><div><p class="kicker">Method</p><h2>Review method</h2></div><p class="lede" style="font-size:1.08rem">Most reviews begin with public safety reports. Each review follows the same four steps.</p></div>
+  <div class="head-row"><div><p class="kicker">Method</p><h2>Review method</h2></div></div>
   <div class="steps">
     <div><h4>Find</h4><p>Search the <a href="https://asrs.arc.nasa.gov/search/database.html" target="_blank" rel="noopener">NASA ASRS database</a> and <a href="https://carol.ntsb.gov/" target="_blank" rel="noopener">NTSB CAROL</a> for reports involving small UAS.</p></div>
     <div><h4>Code</h4><p>Record phase of flight, airspace, conditions, equipment, crew size, and contributing factors.</p></div>
@@ -312,7 +302,7 @@ pagehead("Research","Research","The Institute studies the causes of unmanned air
 </div></section>
 
 <section id="baseline"><div class="wrap">
-  <div class="head-row"><div><p class="kicker">Regulations</p><h2>Part 107 requirements</h2></div><p class="lede" style="font-size:1.08rem">Sections most often referenced in the Institute's research. Summaries are simplified. Follow each link for the official text.</p></div>
+  <div class="head-row"><div><p class="kicker">Regulations</p><h2>Part 107 requirements</h2></div></div>
   <table class="regs"><tbody>{baseline}</tbody></table>
   <p class="src-note">Source: 14 CFR Part 107, Electronic Code of Federal Regulations, current as of December 3, 2026. Summaries are simplified; the regulation text governs.</p>
 </div></section>
@@ -375,8 +365,7 @@ pages["about.html"]=("About | Fort Worth UAS Institute","About Fort Worth UAS In
 pagehead("About","About the Institute","An independent unmanned aircraft safety organization in Fort Worth, Texas.")+'''
 <section><div class="wrap two">
   <div><p class="kicker">Mission</p><h2>Purpose</h2></div>
-  <div><p>Fort Worth UAS Institute studies the causes of unmanned aircraft accidents and incidents. It publishes the results as research articles and courses for remote pilots and operators.</p>
-  <p>The Institute's work covers equipment and maintenance, risk management, crew coordination, and deconfliction with other aircraft.</p></div>
+  <div><p>Fort Worth UAS Institute studies the causes of unmanned aircraft accidents and incidents. It publishes the results as research articles and courses for remote pilots and operators.</p></div>
 </div></section>
 
 <section class="s-white" id="instructor"><div class="wrap about">
@@ -384,7 +373,6 @@ pagehead("About","About the Institute","An independent unmanned aircraft safety 
   <div><p class="kicker">Founder</p><h2>Jonathan Pallmann</h2>
   <p>Jonathan Pallmann is a commercial pilot and FAA-certificated remote pilot, holding a Commercial Pilot certificate with airplane single-engine land, multi-engine land, and instrument ratings and a Part 107 Remote Pilot certificate. Jonathan is working toward a Certified Flight Instructor certificate.</p>
   <p>Jonathan has worked in UAS flight testing and in Part 135 small UAS operations as a Ground Supporting Crewmember, Remote Pilot, and Repairman.</p>
-  <p>Jonathan founded the Institute in 2026 and produces its video lessons.</p>
   <ul class="creds" style="margin-top:28px">
     <li>Commercial Pilot <span>Airplane SEL, MEL, Instrument</span></li>
     <li>Remote Pilot <span>FAA Part 107</span></li>
