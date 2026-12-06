@@ -3,16 +3,25 @@
 Plain static site (HTML + CSS, no build step). Hosted free on GitHub Pages.
 
 ```
-index.html      home page
-404.html        "Off course" page
-styles.css      all styling (brand colors at the top)
-assets/         mark.svg (logo), lockup-horizontal.svg, hero-skyline.svg, favicon.svg, concepts/ (alternates)
-.nojekyll       tells GitHub Pages to serve files as-is
+index.html        Home
+institute.html    The Institute: mission, motto, standards, faculty
+academics.html    Course catalog (UAS 110 / 210 / 101)
+admissions.html   Founding Class signup + FAQ
+resources.html    Library of official FAA links
+404.html          "Off course" page
+styles.css        All styling (brand colors at the top)
+assets/           Logos used by the site
+brand/            Full brand folder (guide PDF, SVG/PNG logos)
+tools/build_site.py  Generates the five pages from one shared layout
+.nojekyll         Tells GitHub Pages to serve files as-is
 ```
 
+**To edit page text:** change it in `tools/build_site.py`, run `python3 tools/build_site.py`, and commit. Editing the .html files directly also works, but the next build will overwrite those edits.
+
+
 ## Edit checklist (things only you can fill in)
-- [ ] `index.html` → "Jonathan [Last name]"
-- [ ] Instructor photo: save as `assets/instructor.jpg`, then replace the `<div class="photo">…</div>` with `<img src="assets/instructor.jpg" alt="Jonathan, FWUI instructor">`
+- [ ] "Jonathan [Last name]" in `tools/build_site.py` (home and Institute pages)
+- [ ] Instructor photo: save as `assets/instructor.jpg`, then replace the `<div class="portrait">…</div>` blocks in `tools/build_site.py` with `<img class="portrait" src="assets/instructor.jpg" alt="Jonathan, FWUI instructor">`
 - [ ] Email address in the footer (`hello@example.com`)
 - [ ] Email signup form: create a free list (Buttondown, MailerLite, or Kit), then paste its form URL into the `<form action="…">` and remove the `onsubmit` alert
 - [ ] Decide whether to name your employer in the bio (currently "drone delivery operations")
