@@ -470,7 +470,8 @@ FRAT_BODY='''
    <p class="fr-decon"></p>
    <p class="fr-ans"></p>
    <div class="fr-scale"><span><b>0 to 12</b> Low</span><span><b>13 to 24</b> Elevated</span><span><b>25+</b> High</span></div>
-   <div class="fr-actions"><button type="button" class="btn" id="frat-print">Print or save PDF</button><button type="button" class="btn line" id="frat-reset">Clear</button></div>
+   <div class="fr-actions"><button type="button" class="btn" id="frat-print">Print results</button><button type="button" class="btn line" id="frat-reset">Clear</button></div>
+   <a class="fr-pdf" href="assets/fwui-frat.pdf" download>Download the fillable PDF version</a>
   </div>
   <div class="frat-mit"><h3>Items to mitigate</h3><ul id="frat-mitigations"></ul></div>
  </aside>
@@ -478,17 +479,24 @@ FRAT_BODY='''
 <div id="frat-bar" class="frat-bar none" aria-hidden="true"><span class="fb-score">0</span><span class="fb-level">Not started</span><a href="#frat-result">Results</a></div>
 <div class="frat-notes">
  <h2>About this tool</h2>
- <p>Each answer adds points. Answers marked Stop conflict with a Part 107 requirement and end the assessment as a no-go, unless a waiver or authorization covers the operation.</p>
+ <p>Each question is answered yes or no. A yes adds the points shown. A yes marked Stop conflicts with a Part 107 requirement and makes the flight a no-go, unless a waiver or authorization covers the operation.</p>
  <p>Point values and thresholds are set by Fort Worth UAS Institute. They are not an FAA standard. The remote pilot in command remains responsible for the decision to fly (<a href="https://www.ecfr.gov/current/title-14/section-107.19" target="_blank" rel="noopener">§ 107.19</a>).</p>
  <p>Nothing entered on this page is sent or stored. Clearing or closing the page erases it.</p>
  <p>Regulation references: 14 CFR Part 107 and Part 89, eCFR, current as of December 3, 2026.</p>
 </div>
 </div></section>
+<script src="assets/frat-data.js" defer></script>
 <script src="assets/frat.js" defer></script>
 '''
 pages["frat.html"]=("Flight Risk Assessment Tool (FRAT) | Fort Worth UAS Institute",
 "A free flight risk assessment tool for Part 107 small UAS operations, with a scored deconfliction section and Part 107 stop items.",
-pagehead("Tools","Flight Risk Assessment Tool","A preflight risk score for Part 107 small UAS operations, including airspace and deconfliction.")+FRAT_BODY)
+pagehead("Tools","Flight Risk Assessment Tool","A yes/no preflight risk assessment for Part 107 small UAS operations, including airspace and deconfliction. Fill it in here or download the fillable PDF.")+FRAT_BODY)
+
+
+# FRAT data for the web tool
+import json, importlib.util
+_spec=importlib.util.spec_from_file_location("frat_data",os.path.join(ROOT,"tools","frat_data.py")); FD=importlib.util.module_from_spec(_spec); _spec.loader.exec_module(FD)
+open(os.path.join(ROOT,"assets","frat-data.js"),"w").write("/* Generated from tools/frat_data.py */\nwindow.FRAT_DATA="+json.dumps({"low":FD.LOW,"high":FD.HIGH,"sections":[{"id":i,"title":t,"items":[{"q":q,"p":p,"r":r,"m":m} for q,p,r,m in items]} for i,t,items in FD.SECTIONS]},ensure_ascii=False)+";\n")
 
 # ---------------- POLICIES ----------------
 pages["policies.html"]=("Policies | Fort Worth UAS Institute","Editorial standards, corrections, independence, and privacy at Fort Worth UAS Institute.",
