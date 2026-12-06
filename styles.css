@@ -284,3 +284,75 @@ footer{padding:88px 0 36px}
 @media (max-width:760px){.swipe-hint{display:block}}
 .areas .card{border-top:3px solid var(--char)}
 .kicker{align-items:flex-start}.kicker::before{margin-top:.6em}
+/* FRAT */
+.frat-wrap{padding-top:64px}
+.frat{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start}
+.frat-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px}
+.frat-meta label{font-size:.78rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);display:grid;gap:6px}
+.frat-meta input{font:inherit;font-size:.95rem;text-transform:none;letter-spacing:0;color:var(--ink);padding:10px 12px;border:1px solid var(--line);border-radius:3px;background:#fff}
+.frat-sec{border:1px solid var(--line);border-top:3px solid var(--char);background:#fff;margin:0 0 24px;padding:0 24px 8px}
+.frat-sec legend{display:flex;align-items:center;gap:12px;width:100%;float:left;padding:20px 0 12px;font-family:var(--head);font-weight:700;font-size:1.25rem;color:var(--char);border-bottom:1px solid var(--line)}
+.frat-sec legend+*{clear:both}
+.fs-n{font-size:.85rem;color:var(--brick)}
+.fs-score{margin-left:auto;font-size:.85rem;font-family:var(--sans);font-weight:600;color:var(--muted);background:var(--paper);border:1px solid var(--line);padding:2px 10px;border-radius:99px}
+.fs-score::before{content:"Score "}
+#sec-decon{border-top-color:var(--brick)}
+.frat-q{padding:16px 0;border-bottom:1px solid var(--line);clear:both}
+.frat-q:last-child{border-bottom:0}
+.fq{margin:0 0 10px;font-weight:600;font-size:.98rem;line-height:1.45}
+.fref{font-weight:500;font-size:.8rem;color:var(--muted);white-space:nowrap}
+.fref a{color:var(--muted)}
+.fopts{display:flex;flex-wrap:wrap;gap:8px}
+.fopt{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:3px;padding:8px 12px;cursor:pointer;font-size:.9rem;background:var(--paper);transition:border-color .15s,background .15s}
+.fopt:hover{border-color:var(--mortar)}
+.fopt input{accent-color:var(--brick);margin:0}
+.fopt:has(input:checked){border-color:var(--char);background:#fff;box-shadow:inset 0 0 0 1px var(--char)}
+.pts{font-size:.72rem;font-weight:700;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:99px;padding:1px 8px;font-variant-numeric:tabular-nums}
+.pts.stop{color:#fff;background:var(--brick);border-color:var(--brick);text-transform:uppercase;letter-spacing:.06em}
+.frat-side{position:sticky;top:110px;display:grid;gap:16px}
+.frat-result{background:var(--char);color:#C6C7C9;padding:26px;border-top:4px solid var(--mortar)}
+.frat-result.low{border-top-color:#3F8A55}.frat-result.med{border-top-color:#C9962B}.frat-result.high,.frat-result.stop{border-top-color:var(--brick-l)}
+.fr-label{margin:0;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#9C9EA1}
+.fr-score{margin:4px 0 0;font-family:var(--head);font-weight:700;font-size:3.6rem;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.fr-level{margin:8px 0 6px;font-family:var(--head);font-weight:700;font-size:1.35rem;color:#fff}
+.frat-result.low .fr-level{color:#8FD0A0}.frat-result.med .fr-level{color:#F0C46A}.frat-result.high .fr-level,.frat-result.stop .fr-level{color:#F09AA6}
+.fr-msg{margin:0 0 14px;font-size:.92rem;line-height:1.5}
+.fr-decon{margin:0;padding:10px 0;border-top:1px solid var(--line-d);font-size:.88rem;color:#ECEBE8}
+.fr-decon.warn{color:#F09AA6;font-weight:600}
+.fr-ans{margin:0;padding:10px 0;border-top:1px solid var(--line-d);font-size:.82rem;color:#9C9EA1}
+.fr-scale{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:.74rem;color:#9C9EA1;border-top:1px solid var(--line-d);padding-top:12px}
+.fr-scale b{display:block;color:#ECEBE8;font-weight:600}
+.fr-actions{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.fr-actions .btn{padding:10px 14px;font-size:.86rem}
+.frat-result .btn.line{color:#fff!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
+.frat-mit{background:#fff;border:1px solid var(--line);padding:20px 22px}
+.frat-mit h3{font-size:1.05rem;margin:0 0 10px}
+.frat-mit ul{margin:0;padding-left:18px;font-size:.88rem;color:var(--muted)}
+.frat-mit li{margin:8px 0}.frat-mit li b{color:var(--char)}
+.frat-mit li.m-stop{color:var(--brick-d)}.frat-mit li.m-none{list-style:none;margin-left:-18px}
+.frat-notes{max-width:760px;margin-top:40px;color:var(--muted);font-size:.92rem}
+.frat-notes h2{font-size:1.4rem}
+@media (max-width:1000px){
+ .frat{grid-template-columns:1fr}.frat-side{position:static;order:-1}
+ .frat-meta{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){.frat-sec{padding:0 16px 6px}.fopt{width:100%}}
+@media print{
+ .utility,.masthead,footer,.pagehead .sky,.signup,.frat-notes h2,.fr-actions,.skip{display:none!important}
+ body{background:#fff;font-size:11pt}.pagehead{background:#fff!important}.pagehead .wrap{padding:0 0 10px}.pagehead h1{color:#000;font-size:20pt}.pagehead .lede,.pagehead .kicker{color:#333}
+ section{padding:0!important}.frat{grid-template-columns:1fr 240px;gap:16px}.frat-side{position:static}
+ .frat-result{background:#fff;color:#000;border:1px solid #000}.fr-score,.fr-level{color:#000!important}
+ .fopt{display:none}.fopt:has(input:checked){display:flex;box-shadow:none;border-color:#000}
+ .frat-sec{break-inside:avoid;margin-bottom:10px}.frat-q{padding:6px 0}
+ .rv main section .wrap>*{opacity:1!important;transform:none!important}
+}
+.frat-bar{display:none}
+@media (max-width:1000px){
+ .frat-side{order:0}
+ .frat-bar{display:flex;align-items:center;gap:14px;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--char);color:#ECEBE8;padding:12px 20px;border-top:4px solid var(--mortar);font-size:.92rem}
+ .frat-bar.low{border-top-color:#3F8A55}.frat-bar.med{border-top-color:#C9962B}.frat-bar.high,.frat-bar.stop{border-top-color:var(--brick-l)}
+ .fb-score{font-family:var(--head);font-weight:700;font-size:1.5rem;color:#fff;min-width:2ch}
+ .frat-bar a{margin-left:auto;color:#fff;font-weight:600}
+ .frat-wrap{padding-bottom:80px}
+}
+@media print{.frat-bar{display:none!important}}

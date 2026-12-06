@@ -6,7 +6,7 @@ ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EMAIL="hello@fortworthuas.org"  # TODO: confirm once the mailbox exists
 
 SITE="https://fortworthuas.org"
-NAV=[("research.html","Research"),("blog/","Blog"),("training.html","Education"),("about.html","About"),("resources.html","Resources"),("contact.html","Contact")]
+NAV=[("research.html","Research"),("blog/","Blog"),("training.html","Education"),("frat.html","FRAT"),("about.html","About"),("resources.html","Resources"),("contact.html","Contact")]
 
 ORG_JSONLD='<script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"Fort Worth UAS Institute","alternateName":"FWUI","url":"https://fortworthuas.org/","logo":"https://fortworthuas.org/assets/icon-512.png","description":"Independent organization focused on unmanned aircraft safety through education and research.","founder":{"@type":"Person","name":"Jonathan Pallmann"},"address":{"@type":"PostalAddress","addressLocality":"Fort Worth","addressRegion":"TX","addressCountry":"US"}}</script>'
 
@@ -60,7 +60,7 @@ def layout(page,title,desc,body,jekyll=False):
 <footer><div class="wrap">
   <div class="foot">
     <div><img class="wm" src="assets/wordmark-reversed.svg" alt="Fort Worth UAS Institute" width="230" height="120"><p>Unmanned aircraft safety education and research.<br>Fort Worth, Texas.</p></div>
-    <div><h2 class="fh">Research</h2><a href="research.html">Research areas</a><a href="blog/">Research Blog</a><a href="deconfliction.html">Deconfliction</a><a href="feed.xml">RSS feed</a></div>
+    <div><h2 class="fh">Research</h2><a href="research.html">Research areas</a><a href="blog/">Research Blog</a><a href="deconfliction.html">Deconfliction</a><a href="frat.html">Flight risk tool (FRAT)</a><a href="feed.xml">RSS feed</a></div>
     <div><h2 class="fh">Institute</h2><a href="training.html">Education</a><a href="about.html">About</a><a href="resources.html">Resources</a><a href="policies.html">Policies</a></div>
     <div><h2 class="fh">Contact</h2><a href="contact.html">Contact &amp; FAQ</a><a href="contact.html#updates">Research updates</a><a href="mailto:{EMAIL}">{EMAIL}</a></div>
   </div>
@@ -176,7 +176,7 @@ f'''<section class="hero" style="padding:0"><div class="wrap hero-grid">
     <line class="ground" x1="96" y1="400" x2="980" y2="400"/>
   </svg>
   </div>
-  <figcaption>Simplified, not to scale horizontally. Altitudes in feet above the surface; the congested-area example assumes a 300-foot tallest building. Part 91 minimums don't apply when necessary for takeoff or landing. Sources: <a href="https://www.ecfr.gov/current/title-14/section-107.51" target="_blank" rel="noopener">14 CFR 107.51</a>, <a href="https://www.ecfr.gov/current/title-14/section-91.119" target="_blank" rel="noopener">91.119</a>, <a href="https://www.ecfr.gov/current/title-14/section-137.49" target="_blank" rel="noopener">137.49</a>. <a href="deconfliction.html">More on deconfliction →</a></figcaption>
+  <figcaption>Simplified, not to scale horizontally. Altitudes in feet above the surface; the congested-area example assumes a 300-foot tallest building. Part 91 minimums don't apply when necessary for takeoff or landing. Sources: <a href="https://www.ecfr.gov/current/title-14/section-107.51" target="_blank" rel="noopener">14 CFR 107.51</a>, <a href="https://www.ecfr.gov/current/title-14/section-91.119" target="_blank" rel="noopener">91.119</a>, <a href="https://www.ecfr.gov/current/title-14/section-137.49" target="_blank" rel="noopener">137.49</a>. <a href="deconfliction.html">More on deconfliction →</a> <a href="frat.html">Flight risk assessment tool →</a></figcaption>
   </figure>
 </div></section>
 
@@ -348,6 +348,7 @@ pagehead("Research area","Deconfliction","Procedures for avoiding conflict with 
     <div><h4>In flight</h4><p>Maintain a regular scan, listen for engines and rotors, and descend and hold early when traffic approaches.</p></div>
     <div><h4>Post-flight</h4><p>File a NASA ASRS report after a close call and update procedures.</p></div>
   </div>
+  <p style="margin-top:36px"><a href="frat.html">Score a planned flight with the Flight Risk Assessment Tool →</a></p>
 </div></section>
 
 <section class="s-dark"><div class="wrap two">
@@ -447,6 +448,47 @@ pagehead("Contact","Contact","Research questions, corrections, topic suggestions
   <details><summary>When does training start?</summary><p>Deconfliction for Remote Pilots is planned for 2027, with Remote Pilot Recurrent+ later that year. Follow the Research Blog to hear when lessons are ready.</p></details>
 </div></section>''')
 
+
+FRAT_BODY='''
+<section class="frat-wrap"><div class="wrap">
+<form id="frat-form" class="frat" onsubmit="return false">
+ <div class="frat-main">
+  <div class="frat-meta">
+   <label>Date<input type="date" id="frat-date"></label>
+   <label>Remote pilot<input type="text" autocomplete="off"></label>
+   <label>Aircraft<input type="text" autocomplete="off"></label>
+   <label>Location<input type="text" autocomplete="off"></label>
+  </div>
+  <div id="frat-items"><noscript><p>This tool requires JavaScript.</p></noscript></div>
+ </div>
+ <aside class="frat-side">
+  <div id="frat-result" class="frat-result none" aria-live="polite">
+   <p class="fr-label">Total score</p>
+   <p class="fr-score">0</p>
+   <p class="fr-level">Not started</p>
+   <p class="fr-msg"></p>
+   <p class="fr-decon"></p>
+   <p class="fr-ans"></p>
+   <div class="fr-scale"><span><b>0 to 12</b> Low</span><span><b>13 to 24</b> Elevated</span><span><b>25+</b> High</span></div>
+   <div class="fr-actions"><button type="button" class="btn" id="frat-print">Print or save PDF</button><button type="button" class="btn line" id="frat-reset">Clear</button></div>
+  </div>
+  <div class="frat-mit"><h3>Items to mitigate</h3><ul id="frat-mitigations"></ul></div>
+ </aside>
+</form>
+<div id="frat-bar" class="frat-bar none" aria-hidden="true"><span class="fb-score">0</span><span class="fb-level">Not started</span><a href="#frat-result">Results</a></div>
+<div class="frat-notes">
+ <h2>About this tool</h2>
+ <p>Each answer adds points. Answers marked Stop conflict with a Part 107 requirement and end the assessment as a no-go, unless a waiver or authorization covers the operation.</p>
+ <p>Point values and thresholds are set by Fort Worth UAS Institute. They are not an FAA standard. The remote pilot in command remains responsible for the decision to fly (<a href="https://www.ecfr.gov/current/title-14/section-107.19" target="_blank" rel="noopener">§ 107.19</a>).</p>
+ <p>Nothing entered on this page is sent or stored. Clearing or closing the page erases it.</p>
+ <p>Regulation references: 14 CFR Part 107 and Part 89, eCFR, current as of December 3, 2026.</p>
+</div>
+</div></section>
+<script src="assets/frat.js" defer></script>
+'''
+pages["frat.html"]=("Flight Risk Assessment Tool (FRAT) | Fort Worth UAS Institute",
+"A free flight risk assessment tool for Part 107 small UAS operations, with a scored deconfliction section and Part 107 stop items.",
+pagehead("Tools","Flight Risk Assessment Tool","A preflight risk score for Part 107 small UAS operations, including airspace and deconfliction.")+FRAT_BODY)
 
 # ---------------- POLICIES ----------------
 pages["policies.html"]=("Policies | Fort Worth UAS Institute","Editorial standards, corrections, independence, and privacy at Fort Worth UAS Institute.",
