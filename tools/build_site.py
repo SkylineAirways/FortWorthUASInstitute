@@ -85,7 +85,7 @@ SIGNUP='''<section class="signup" id="updates"><div class="wrap">
 </div></section>'''
 
 COURSES='''<div class="three">
-  <a class="course" href="training.html#deconfliction"><span class="tag hot">First course · 2027</span><h3>Deconfliction for Remote Pilots</h3><p>Planning around, detecting, and yielding to other aircraft at low altitude, including drone delivery and BVLOS operations.</p><div class="meta">For current Part 107 pilots · 6 lessons</div></a>
+  <a class="course" href="training.html#deconfliction"><span class="tag hot">First course · 2027</span><h3>Deconfliction for Remote Pilots</h3><p>Planning around, detecting, and yielding to BVLOS operators and other aircraft at low altitude.</p><div class="meta">For current Part 107 pilots · 6 lessons</div></a>
   <a class="course" href="training.html#recurrent"><span class="tag">Late 2027</span><h3>Remote Pilot Recurrent+</h3><p>Recent rule changes, night operations, operations over people, waivers, and operator procedures.</p><div class="meta">For current Part 107 pilots · 6 lessons</div></a>
   <a class="course" href="training.html#certification"><span class="tag">Planned · 2028</span><h3>Remote Pilot Certification Course</h3><p>Preparation for the Part 107 knowledge test, organized by the Remote Pilot Airman Certification Standards.</p><div class="meta">For new remote pilots</div></a>
 </div>'''
@@ -132,7 +132,7 @@ f'''<section class="hero" style="padding:0"><div class="wrap hero-grid">
 </div></section>
 
 <section class="s-white airspace-sec"><div class="wrap">
-  <div class="head-row"><div><p class="kicker">Deconfliction</p><h2>Low-altitude airspace</h2></div><p class="lede" style="font-size:1.08rem">Small unmanned aircraft are limited to 400 feet above ground level. Most manned aircraft must remain above 500 feet. Helicopters and agricultural aircraft may operate lower.</p></div>
+  <div class="head-row"><div><p class="kicker">Deconfliction</p><h2>Low-altitude airspace</h2></div><p class="lede" style="font-size:1.08rem">Small unmanned aircraft are limited to 400 feet above ground level. BVLOS operators fly in the same band. Most manned aircraft must remain above 500 feet; helicopters and agricultural aircraft may operate lower.</p></div>
   <figure class="airspace">
   <p class="swipe-hint">Swipe sideways to see the full diagram →</p>
   <div class="airspace-scroll" tabindex="0" aria-label="Airspace diagram, scrolls sideways">
@@ -208,10 +208,10 @@ E=lambda s: f"https://www.ecfr.gov/current/title-14/section-{s}"
 AIM11="https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap11_section_8.html"
 COURSE_ROWS=[
  ("deconfliction","hot","Planned for 2027","Deconfliction for Remote Pilots","For current Part 107 pilots<br>6 lessons · online",
-  "Low-altitude traffic, preflight deconfliction, in-flight scanning, and right-of-way procedures. Includes drone delivery, BVLOS operations, and the proposed Part 108 rule. The Part 108 lesson will be revised when a final rule is published.",
-  ["Identify the kinds of manned and unmanned traffic likely near a given site","Build a preflight deconfliction check using NOTAMs, TFRs, and LAANC","Brief a visual observer on scan duties and a yield plan","Describe the changes proposed in Part 108"],
+  "How BVLOS operators fly, what their systems can and cannot detect, and how a Part 107 pilot plans around them. Also covers manned low-altitude traffic, right-of-way procedures, and the proposed Part 108 rule. The Part 108 lesson will be revised when a final rule is published.",
+  ["Identify the BVLOS operators and manned traffic likely near a given site","Build a preflight deconfliction check using NOTAMs, TFRs, and LAANC","Brief a visual observer on scan duties and a yield plan","Describe the changes proposed in Part 108"],
   [("§ 107.37",E("107.37")),("§ 107.41",E("107.41")),("§ 107.43",E("107.43")),("§ 107.49",E("107.49")),("Part 89",'https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-89'),("Part 108 NPRM","https://www.federalregister.gov/documents/2025/08/07/2025-14992/normalizing-unmanned-aircraft-systems-beyond-visual-line-of-sight-operations")],
-  ["Low-Altitude Traffic","Helicopters, Ag Aircraft &amp; General Aviation","How Drone Delivery Operations Work","Preflight Deconfliction: NOTAMs, Remote ID &amp; UTM","Part 108 and BVLOS","Safety Management for Small Operators"],[0]),
+  ["Low-Altitude Traffic","How BVLOS Operators Fly","Detect-and-Avoid, Remote ID &amp; UTM","Preflight Deconfliction: NOTAMs, Service Areas &amp; LAANC","Helicopters, Ag Aircraft &amp; General Aviation","Part 108"],[0]),
  ("recurrent","","Late 2027","Remote Pilot Recurrent+","For current Part 107 pilots<br>6 lessons · online",
   "Covers night operations, operations over people, waivers, and operator procedures in more detail than the FAA's free recurrent training.",
   ["Plan a night operation that meets the lighting and training requirements","Determine which operations-over-people category applies to a flight","Prepare a waiver application the FAA can evaluate","Write a usable SOP and checklist for your own operation"],
@@ -277,7 +277,7 @@ AREAS=[
  ("Accidents and close calls","What reported drone accidents and incidents have in common.",["Which phases of flight show up most in reports: launch, transit, or recovery?","How often was a warning sign present before the event?"]),
  ("Human factors","Decisions, workload, and pressure in small UAS operations.",["How does pressure to finish a job show up in pilot reports?","Where does a one-person crew run out of attention?"]),
  ("Equipment and maintenance","Batteries, firmware, lost link, and fly-aways.",["Which equipment failures were detectable during preflight?","How do operators handle firmware updates before revenue flights?"]),
- ("Deconfliction","Drones and other aircraft at low altitude.",["Where and at what altitude do reported drone and manned aircraft encounters happen?","What could each pilot have known before the flight?"]),
+ ("Deconfliction","Part 107 flights, BVLOS operators, and manned aircraft below 400 feet.",["What can a Part 107 pilot find out about a BVLOS operator's routes before a flight?","Where and at what altitude do reported encounters between unmanned aircraft and other aircraft happen?"]),
  ("Small-operator safety practices","Checklists, procedures, and safety management at small scale.",["Which parts of a formal safety management system work for a one- or two-person operation?","What do good small-operator SOPs have in common?"]),
  ("Rules in progress","Part 108 and other changes.",["What would the proposed Part 108 change for Part 107 pilots sharing the same airspace?","Which rule changes since 2021 do pilots most often miss?"]),
 ]
@@ -328,39 +328,51 @@ pagehead("","Research","The Institute studies the causes of unmanned aircraft ac
 '''+SIGNUP)
 
 # ---------------- DECONFLICTION ----------------
-pages["deconfliction.html"]=("Deconfliction | Fort Worth UAS Institute","What deconfliction means for a Part 107 remote pilot, and how to do it.",
-pagehead("Research area","Deconfliction","Procedures for avoiding conflict with other aircraft before, during, and after flight.")+'''
+FAA_DALLAS="https://www.faa.gov/newsroom/faa-makes-drone-history-dallas-area"
+NPRM108="https://www.federalregister.gov/documents/2025/08/07/2025-14992/normalizing-unmanned-aircraft-systems-beyond-visual-line-of-sight-operations"
+pages["deconfliction.html"]=("Deconfliction | Fort Worth UAS Institute","How Part 107 remote pilots deconflict with BVLOS operators and other low-altitude aircraft.",
+pagehead("Research area","Deconfliction","Procedures for Part 107 remote pilots operating in the same airspace as BVLOS operators and other low-altitude aircraft.")+f'''
 <section><div class="wrap">
   <blockquote class="regquote">"Each small unmanned aircraft must yield the right of way to all aircraft, airborne vehicles, and launch and reentry vehicles."<cite><a href="https://www.ecfr.gov/current/title-14/section-107.37" target="_blank" rel="noopener">14 CFR 107.37(a)</a></cite></blockquote>
-  <div class="head-row"><div><h2 class="ruled">Aircraft operating below 400 feet</h2></div><p class="lede" style="font-size:1.08rem">Section 107.37 requires remote pilots to yield to all aircraft. Yielding depends on knowing which aircraft operate nearby.</p></div>
+  <div class="head-row"><div><h2 class="ruled">BVLOS operators</h2></div><p class="lede" style="font-size:1.08rem">The right-of-way rule refers to all aircraft. Below 400 feet, that includes unmanned aircraft flown beyond visual line of sight. In North Texas, BVLOS operators deliver packages to homes in several cities.</p></div>
   <div class="four">
-    <div class="card"><h4>Helicopters</h4><p>Air ambulance, news, law enforcement, and utility helicopters operate at low altitude and land off-airport.</p></div>
-    <div class="card"><h4>Ag &amp; general aviation</h4><p>Agricultural aircraft, gliders, and light aircraft near small airports operate at the same altitudes as drones.</p></div>
-    <div class="card"><h4>Drone delivery</h4><p>Part 135 delivery operators fly regular routes in parts of North Texas and other markets.</p></div>
-    <div class="card"><h4>Other drones</h4><p>Inspection, survey, and public-safety drones, including BVLOS flights under waivers.</p></div>
+    <div class="card"><h4>No one watching the aircraft</h4><p>Current FAA approvals allow BVLOS operators to fly without visual observers. The pilot monitors the aircraft from an operations center.</p></div>
+    <div class="card"><h4>Detect-and-avoid</h4><p>BVLOS operators use detect-and-avoid systems, many of which depend on ADS-B. A Part 107 aircraft may not transmit ADS-B Out (<a href="https://www.ecfr.gov/current/title-14/section-107.53" target="_blank" rel="noopener">§ 107.53</a>) and may not appear to those systems.</p></div>
+    <div class="card"><h4>Shared flight plans</h4><p>BVLOS operators in the same area exchange planned routes through UTM services, an arrangement the FAA <a href="{FAA_DALLAS}" target="_blank" rel="noopener">first authorized in the Dallas area in 2024</a>. Part 107 flights are not normally part of that exchange.</p></div>
+    <div class="card"><h4>Routes and delivery points</h4><p>Flights run from a fixed launch site to addresses across a service area, below 400 feet. The aircraft slows, descends, or hovers at each delivery point.</p></div>
   </div>
 </div></section>
 
 <section class="s-white"><div class="wrap">
   <h2 class="ruled" style="margin-bottom:40px">Deconfliction by phase of flight</h2>
   <div class="steps">
-    <div><h4>Preflight</h4><p>Check NOTAMs, TFRs, and LAANC, and look for nearby airports, heliports, and known drone operations. Part 107 requires a preflight look at local airspace and flight restrictions (<a href="https://www.ecfr.gov/current/title-14/section-107.49" target="_blank" rel="noopener">§ 107.49</a>).</p></div>
-    <div><h4>On site</h4><p>Brief the crew and visual observer on scan sectors and the plan if traffic appears, as required by § 107.49(b).</p></div>
-    <div><h4>In flight</h4><p>Maintain a regular scan, listen for engines and rotors, and descend and hold early when traffic approaches.</p></div>
-    <div><h4>Post-flight</h4><p>File a NASA ASRS report after a close call and update procedures.</p></div>
+    <div><h4>Preflight</h4><p>Check NOTAMs, TFRs, and LAANC. Check whether the site is inside a BVLOS operator's published service area and locate the nearest launch site. Part 107 requires a preflight assessment of local airspace and flight restrictions (<a href="https://www.ecfr.gov/current/title-14/section-107.49" target="_blank" rel="noopener">§ 107.49</a>).</p></div>
+    <div><h4>On site</h4><p>Brief the crew and visual observer on scan sectors, the direction BVLOS aircraft are likely to come from, and the plan if traffic appears (§ 107.49(b)).</p></div>
+    <div><h4>In flight</h4><p>Maintain a regular scan and listen for rotors. Assume a BVLOS aircraft has not detected the Part 107 aircraft. Give way early: descend, hold, and wait until it is well clear.</p></div>
+    <div><h4>Post-flight</h4><p>File a NASA ASRS report after a close call. Record the time, altitude, and direction of BVLOS traffic for the next flight at the site.</p></div>
   </div>
   <p style="margin-top:36px"><a href="frat.html">Score a planned flight with the Flight Risk Assessment Tool →</a></p>
 </div></section>
 
+<section><div class="wrap">
+  <div class="head-row"><div><h2 class="ruled">Other low-altitude traffic</h2></div><p class="lede" style="font-size:1.08rem">The same procedures apply to manned aircraft and to other unmanned aircraft flown within visual line of sight.</p></div>
+  <div class="three">
+    <div class="card"><h4>Helicopters</h4><p>Air ambulance, news, law enforcement, and utility helicopters operate at low altitude and land off-airport.</p></div>
+    <div class="card"><h4>Ag &amp; general aviation</h4><p>Agricultural aircraft, gliders, and light aircraft near small airports operate at the same altitudes as drones.</p></div>
+    <div class="card"><h4>Other drones</h4><p>Inspection, survey, and public-safety crews fly within visual line of sight and can be contacted on site.</p></div>
+  </div>
+</div></section>
+
 <section class="s-dark"><div class="wrap two">
   <div><p class="kicker" style="color:var(--brick-l)">Part 108</p><h2>The proposed BVLOS rule</h2></div>
-  <div><p>In August 2025 the FAA proposed Part 108, which would let many beyond-visual-line-of-sight drone operations fly under a standard rule rather than individual waivers. As of late 2026, the final rule has not been published.</p>
-  <p>If adopted, more unmanned aircraft would operate beyond visual line of sight. The Institute's deconfliction course covers the proposal and will be revised when a final rule is published.</p>
-  <p><a href="https://www.federalregister.gov/documents/2025/08/07/2025-14992/normalizing-unmanned-aircraft-systems-beyond-visual-line-of-sight-operations" target="_blank" rel="noopener" style="color:var(--brick-l)">Read the proposed rule in the Federal Register ↗</a></p></div>
+  <div><p>In August 2025 the FAA proposed Part 108, a standard rule for BVLOS operations in place of individual waivers and exemptions. As of December 6, 2026, the final rule had not been published.</p>
+  <p>The proposal would require BVLOS operators to yield to manned aircraft broadcasting ADS-B Out, and to use strategic deconfliction services over certain populated areas. The Institute's deconfliction course covers the proposal and will be revised when a final rule is published.</p>
+  <p><a href="{NPRM108}" target="_blank" rel="noopener" style="color:var(--brick-l)">Read the proposed rule in the Federal Register ↗</a></p></div>
 </div></section>
 
 <section><div class="wrap center"><h2>Deconfliction for Remote Pilots</h2><p class="lede">Planned for 2027. Lesson one will be free.</p><div class="actions" style="justify-content:center"><a class="btn" href="training.html#deconfliction">Course outline</a><a class="btn line" href="frat.html">Flight Risk Tool</a></div></div></section>
 ''')
+
 
 # ---------------- ABOUT ----------------
 pages["about.html"]=("About | Fort Worth UAS Institute","About Fort Worth UAS Institute and its founder, Jonathan Pallmann.",
